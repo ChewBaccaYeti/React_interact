@@ -1,0 +1,10 @@
+.container {
+    background-color: lightblue;
+    padding: 20px;
+    margin-inline: 20px;
+}
+
+.title {
+    color: darkblue;
+    font-size: 24px;
+}

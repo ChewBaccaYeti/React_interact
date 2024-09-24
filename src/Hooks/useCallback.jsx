@@ -1,21 +1,20 @@
-import React
-  // , { useState, useCallback }
-  from 'react';
+import React, { useState, useCallback } from 'react';
 
 export default function UseCallback() {
-  const [count, setCount] = React.useState(0);
-  const [text, setText] = React.useState('');
+  const [count, setCount] = useState(0);
+  const [text, setText] = useState('');
 
-  const increment = React.useCallback(() => {
+  const increment = useCallback(() => {
     setCount((prevCount) => prevCount + 1);
   }, []); // Пустой массив зависимостей, функция не будет меняться между рендерами
 
-  const updateText = React.useCallback((event) => {
+  const updateText = useCallback((event) => {
     setText(event.target.value);
   }, []);
 
   return (
     <div>
+      <h1>useCallback</h1>
       <button onClick={increment}>Increment count</button>
       <input type="text" value={text} onChange={updateText} />
       <p>Count: {count}</p>

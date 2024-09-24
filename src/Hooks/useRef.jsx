@@ -1,32 +1,39 @@
-import React
-  // , { useState, useEffect, useRef }
-  from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
-export default function UseRef() {
-  // Counter
-  let ref = React.useRef(0);
+// Компонент счетчика кликов с использованием useRef
+function ClickCounter() {
+  const ref = useRef(0); // Хранение количества кликов
+
   function handleClick() {
-    ref.current = ref.current + 1;
+    ref.current = ref.current + 1; // Увеличиваем счетчик
     alert('You clicked ' + ref.current + ' times!');
   }
 
-  // StopWatch
-  const [startTime, setStartTime] = React.useState(null);
-  const [now, setNow] = React.useState(null);
-  const intervalRef = React.useRef(null);
-  const interval = intervalRef.current;
+  return (
+    <div>
+      <h2>Click Counter</h2>
+      <button onClick={handleClick}>Click me!</button>
+    </div>
+  );
+}
+
+// Компонент секундомера с использованием useRef и useState
+function Stopwatch() {
+  const [startTime, setStartTime] = useState(null);
+  const [now, setNow] = useState(null);
+  const intervalRef = useRef(null);
 
   function handleStart() {
     setStartTime(Date.now());
     setNow(Date.now());
-    clearInterval(interval);
+    clearInterval(intervalRef.current);
     intervalRef.current = setInterval(() => {
       setNow(Date.now());
     }, 10);
   }
 
   function handleStop() {
-    clearInterval(interval);
+    clearInterval(intervalRef.current); // Останавливаем таймер
   }
 
   let secondsPassed = 0;
@@ -34,60 +41,62 @@ export default function UseRef() {
     secondsPassed = (now - startTime) / 1000;
   }
 
-  function TextInputWithFocusButton() {
-    // Создаем реф с начальным значением null
-    const inputEl = React.useRef(null);
-    const onButtonClick = () => {
-      // Доступ к DOM-элементу напрямую и вызов метода focus
-      inputEl.current.focus();
-    };
-    return (
-      <>
-        {/* Привязываем реф к input */}
-        <input ref={inputEl} type="text" />
-        <button onClick={onButtonClick}>Focus the input</button>
-      </>
-    );
-  }
-
-  function Timer() {
-    const [count, setCount] = React.useState(0);
-    const intervalRef = React.useRef(null);
-
-    React.useEffect(() => {
-      intervalRef.current = setInterval(() => {
-        setCount((prevCount) => prevCount + 1);
-      }, 1000);
-      return () => clearInterval(intervalRef.current);
-    }, []);
-
-    return <h1>{count}</h1>;
-  }
-
   return (
-    <>
-      <>
-        <button onClick={handleClick}>
-          Click me!
-        </button>
-      </>
-
-      <br></br>
-
-      <>
-        <h1 className='text-black'>Time passed: {secondsPassed.toFixed(3)}</h1>
-        <button onClick={handleStart}>
-          Start
-        </button>
-        <button onClick={handleStop}>
-          Stop
-        </button>
-      </>
-      <TextInputWithFocusButton />
-      <Timer />
-    </>
+    <div>
+      <h2>Stopwatch</h2>
+      <h3>Time passed: {secondsPassed.toFixed(3)} seconds</h3>
+      <button onClick={handleStart}>Start</button>
+      <button onClick={handleStop}>Stop</button>
+    </div>
   );
 }
+
+// Компонент текстового инпута с автофокусом
+function TextInputWithFocusButton() {
+  const inputEl = useRef(null); // Ссылка на input элемент
+
+  const onButtonClick = () => {
+    inputEl.current.focus(); // Устанавливаем фокус на input
+  };
+
+  return (
+    <div>
+      <h2>Text Input Focus</h2>
+      <input ref={inputEl} type="text" placeholder="Focus me!" />
+      <button onClick={onButtonClick}>Focus the input</button>
+    </div>
+  );
+}
+
+// Компонент таймера с использованием useRef
+function Timer() {
+  const [count, setCount] = useState(0);
+  const intervalRef = useRef(null);
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setCount(prevCount => prevCount + 1);
+    }, 1000);
+
+    return () => clearInterval(intervalRef.current); // Очищаем таймер при размонтировании
+  }, []);
+
+  return <h2>Timer: {count} seconds</h2>;
+}
+
+// Главный компонент, который собирает все другие компоненты
+export default function UseRefExample() {
+  return (
+    <div>
+      <h1>useRef Examples</h1>
+      <ClickCounter />
+      <Stopwatch />
+      <TextInputWithFocusButton />
+      <Timer />
+    </div>
+  );
+}
+
 
 /*
 useRef возвращает объект с единственным свойством current, которое можно изменять.

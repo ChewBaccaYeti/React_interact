@@ -14,7 +14,7 @@ export const Container = styled.section`
   max-width: 500px;
   gap: 30px;
   border-radius: 30px;
-  background-color: #2c2c2c;
+  background-color: #3a3a3a;
 `;
 
 export default Container;

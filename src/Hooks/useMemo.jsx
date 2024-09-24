@@ -38,9 +38,19 @@ export default function UseMemo() {
       });
   }, [filter, sortOrder]);
 
+  const obj = { name: 'John' }; // Новый объект создается при каждом рендере
+
+  React.useEffect(() => {
+      console.log('Effect triggered because obj is new every time');
+  }, [obj]); // Даже если obj "выглядит" одинаково, он будет считаться новым
+
+  const memoraizedObj = React.useMemo(() => ({ name: 'John' }), []); // Мемоизируем объект, чтобы он не пересоздавался
+  console.log(memoraizedObj);
+
   return (
     <>
       <>
+        <h1>useMemo</h1>
         <h1>Factorial Calculator</h1>
         <input
           type="number"
@@ -50,7 +60,6 @@ export default function UseMemo() {
         <p>Factorial: {result}</p>
         <button onClick={() => setDummy(dummy + 1)}>Re-render</button>
       </>
-
       <>
         <h1>List sorting</h1>
         <input
@@ -68,7 +77,8 @@ export default function UseMemo() {
               {item.name} - {item.value}
             </li>
           ))}
-        </ul></>
+        </ul>
+      </>
     </>
   );
 }
