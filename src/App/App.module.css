@@ -1,18 +1,10 @@
-.parent {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.container {
+    background-color: lightblue;
+    padding: 20px;
+    margin-inline: 20px;
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    width: 500px;
-
-    border: 5px solid black;
-    border-radius: 5px;
+.title {
+    color: darkblue;
+    font-size: 24px;
 }
