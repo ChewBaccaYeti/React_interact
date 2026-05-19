@@ -1,0 +1,5 @@
+flowchart TD
+    A[React updates DOM] --> B[⚡ useLayoutEffect runs]
+    B --> C[Measure or fix layout]
+    C --> D[🖼️ Browser draws pixels]
+    D --> E[useEffect runs after]

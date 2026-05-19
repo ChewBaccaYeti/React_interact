@@ -30,8 +30,6 @@ PhonebookFilter.propTypes = {
   filterName: PropTypes.string.isRequired,
   handleFilterChange: PropTypes.func.isRequired,
   contacts: PropTypes.arrayOf(PropTypes.object).isRequired,
-  filter: PropTypes.func,
-  toLowerCase: PropTypes.bool,
 };
 
 export default PhonebookFilter;

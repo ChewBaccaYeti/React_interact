@@ -1,0 +1,4 @@
+flowchart LR
+    A[⚙️ Render] --> B{Did deps change?}
+    B -->|No 😴| C[Same function\nno child re-render!]
+    B -->|Yes 🔄| D[Create new function]

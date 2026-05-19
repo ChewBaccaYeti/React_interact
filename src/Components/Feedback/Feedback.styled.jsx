@@ -10,8 +10,9 @@ export const Container = styled.div`
   height: 100%;
   margin: 16px;
   padding: 14px;
-  border: 5px solid black;
-  border-radius: 20px;
+  
+  border: 6px solid black;
+  border-radius: 18px;
 
   &:hover {
     background-color: #${() => Math.floor(Math.random() * 16777215).toString(16)};

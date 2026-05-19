@@ -1,0 +1,6 @@
+flowchart TD
+    A[📢 ThemeProvider\nbroadcasts theme] --> B[Parent]
+    B --> C[Child A]
+    B --> D[Child B]
+    C --> E[🎉 useContext\ngets theme direct!]
+    D --> F[🎉 useContext\ngets theme direct!]

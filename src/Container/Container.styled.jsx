@@ -5,16 +5,13 @@ export const Container = styled.section`
   flex-direction: column;
   align-items: center;
 
-  margin-top: 75px;
-  margin-right: auto;
-  margin-left: auto;
-  margin-bottom: 75px;
-
-  padding: 50px;
-  max-width: 500px;
+  margin: 75px auto;
+  padding: 40px;
+  max-width: 780px;
   gap: 30px;
-  border-radius: 30px;
-  background-color: #3a3a3a;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
 `;
 
 export default Container;

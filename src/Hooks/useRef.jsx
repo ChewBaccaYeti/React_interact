@@ -1,4 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
+import MermaidChart from 'utils/MermaidChart';
+
+const chart = `flowchart TD
+    A[useRef creates a box] --> B[box.current = value]
+    B --> C{Value changes?}
+    C -->|Yes| D[Update box.current]
+    D --> E[No screen redraw!]
+    B --> F[Or point to a DOM element]
+    F --> G[inputRef.current.focus]`;
 
 // Компонент счетчика кликов с использованием useRef
 function ClickCounter() {
@@ -88,6 +97,7 @@ function Timer() {
 export default function UseRefExample() {
   return (
     <div>
+      <MermaidChart chart={chart} />
       <h1>useRef Examples</h1>
       <ClickCounter />
       <Stopwatch />
@@ -96,7 +106,6 @@ export default function UseRefExample() {
     </div>
   );
 }
-
 
 /*
 useRef возвращает объект с единственным свойством current, которое можно изменять.

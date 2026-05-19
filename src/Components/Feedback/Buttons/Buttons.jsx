@@ -26,9 +26,7 @@ class FeedbackButton extends Component {
     return (
       <BtnContainer>
         <Button onClick={() => this.handleButtonClick('good')}>Good</Button>
-        <Button onClick={() => this.handleButtonClick('neutral')}>
-          Neutral
-        </Button>
+        <Button onClick={() => this.handleButtonClick('neutral')}>Neutral</Button>
         <Button onClick={() => this.handleButtonClick('bad')}>Bad</Button>
 
         {showStatistics ? (

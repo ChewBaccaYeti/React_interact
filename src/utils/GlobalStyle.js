@@ -7,8 +7,9 @@ body {
   font-family: 'Ubuntu', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 24px;
-  color: #000;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--bg-body);
 }
 
 code {
@@ -16,18 +17,11 @@ code {
     monospace;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
+h1, h2, h3, h4, h5, h6, p {
   margin: 0;
 }
 
-ul,
-ol {
+ul, ol {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -40,22 +34,39 @@ img {
 }
 
 input {
-  padding: 6px;
-  border: 4px solid black;
-  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-color: var(--accent);
+  }
 }
 
 button {
-  width: auto;
-  height: auto;
   margin: 5px;
-  padding: 10px;
-  border: 4px solid black;
-  border-radius: 6px;
-}
+  padding: 8px 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
 
-button:hover {
-  background-color: #0b4e4e;
+  &:hover {
+    background: var(--accent-light);
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
 }
 
 @font-face {

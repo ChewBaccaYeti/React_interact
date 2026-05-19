@@ -1,49 +1,71 @@
 import React, { useState, useTransition } from 'react';
+import MermaidChart from 'utils/MermaidChart';
+
+const chart = `flowchart LR
+    A[User types] --> B[Input updates NOW]
+    A --> C[startTransition wraps slow work]
+    C --> D[List filters later]
+    B --> E[Screen stays fast]
+    D --> F[List catches up]`;
+
+// 5000 элементов — достаточно, чтобы задержку было видно
+const ALL_ITEMS = Array.from({ length: 5000 }, (_, i) => `Item ${i + 1}`);
 
 function UseTransition() {
-    const [searchTerm, setSearchTerm] = useState('');
-    const [filteredData, setFilteredData] = useState([]);
-    const [isPending, startTransition] = useTransition();
-// isPending — логическое значение, которое указывает, происходит ли переход в данный момент.
-// startTransition — функция, которая оборачивает долгие или ресурсоемкие обновления.
-    const data = ['apple', 'banana', 'orange', 'pear', 'peach', 'grape'];
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredData, setFilteredData] = useState(ALL_ITEMS);
+  // isPending — true пока несрочный рендер ещё не завершён
+  const [isPending, startTransition] = useTransition();
 
-    const handleSearch = (e) => {
-        setSearchTerm(e.target.value);
-/* 
-startTransition оборачивает фильтрацию данных, чтобы она была помечена как несрочная операция. 
-Это гарантирует, что React не блокирует интерфейс во время выполнения фильтрации.
-*/
-        startTransition(() => {
-            const filtered = data.filter(item => item.includes(e.target.value));
-            setFilteredData(filtered);
-        })
-    }
+  const handleSearch = e => {
+    const value = e.target.value;
+    // Срочно: обновить инпут сразу
+    setSearchTerm(value);
+    // Несрочно: фильтрация 5000 элементов может подождать
+    startTransition(() => {
+      const filtered = ALL_ITEMS.filter(item =>
+        item.toLowerCase().includes(value.toLowerCase())
+      );
+      setFilteredData(filtered);
+    });
+  };
 
-    return (
-        <div>
-            <input type="text" value={searchTerm} onChange={handleSearch} placeholder="Search fruits" />
-            {isPending && <p>Loading...</p>}
-            <ul>
-            {filteredData.map((item, index) => (
-                <li key={index}>{item}</li>
-            ))}
-            </ul>
-        </div>
-    );
+  return (
+    <div>
+      <MermaidChart chart={chart} />
+      <h1>useTransition</h1>
+      <input
+        type="text"
+        value={searchTerm}
+        onChange={handleSearch}
+        placeholder="Filter 5000 items..."
+      />
+      {isPending ? (
+        <p style={{ color: '#aaa' }}>Filtering...</p>
+      ) : (
+        <p>{filteredData.length} results</p>
+      )}
+      <ul style={{ maxHeight: '150px', overflowY: 'auto' }}>
+        {filteredData.slice(0, 50).map(item => (
+          <li key={item}>{item}</li>
+        ))}
+        {filteredData.length > 50 && (
+          <li style={{ color: '#888' }}>
+            …and {filteredData.length - 50} more
+          </li>
+        )}
+      </ul>
+    </div>
+  );
 }
 
 export default UseTransition;
 
 /*
-useTransition - это хук для управления несрочными (non-urgent) обновлениями состояния, 
-    если есть долгие или ресурсоемкие обновления, 
-    и ты хочешь, чтобы интерфейс оставался отзывчивым во время этих обновлений. 
-Это особенно полезно в таких сценариях, как:
-- Фильтрация большого списка данных.
-- Рендеринг сложных графиков или таблиц.
-- Обработка медленных анимаций.
-
-- Он не блокирует основной рендеринг и позволяет выполнять тяжелые операции параллельно.
-- isPending может быть использован для индикации прогресса выполнения несрочной операции.
+useTransition маркирует обновление как несрочное.
+React сначала обрабатывает срочные изменения (ввод текста),
+потом несрочные (фильтрация большого списка).
+isPending показывает, когда несрочный рендер ещё идёт.
+Без useTransition: при каждом нажатии клавиши интерфейс подвисает на фильтрацию.
+С useTransition: инпут отзывчив, список обновляется чуть позже.
 */

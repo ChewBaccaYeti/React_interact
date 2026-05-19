@@ -1,0 +1,7 @@
+flowchart TD
+    A[📦 useRef creates box] --> B[box.current = value]
+    B --> C{Value changes?}
+    C -->|Yes| D[Update box.current]
+    D --> E[❌ No redraw!]
+    B --> F[Also: point to DOM element]
+    F --> G[inputRef.current.focus]

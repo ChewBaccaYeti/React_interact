@@ -1,6 +1,12 @@
-import React
-  // , { useState, useMemo }
-  from 'react';
+import React from 'react'; // , { useState, useMemo }
+import MermaidChart from 'utils/MermaidChart';
+
+const chart = `flowchart LR
+    A[Render] --> B{Did inputs change?}
+    B -->|No - skip!| C[Return old answer]
+    B -->|Yes - work!| D[Calculate new answer]
+    D --> E[Remember it]
+    E --> F[Return new answer]`;
 
 export default function UseMemo() {
   // Вычисление факториала
@@ -41,7 +47,7 @@ export default function UseMemo() {
   const obj = { name: 'John' }; // Новый объект создается при каждом рендере
 
   React.useEffect(() => {
-      console.log('Effect triggered because obj is new every time');
+    console.log('Effect triggered because obj is new every time');
   }, [obj]); // Даже если obj "выглядит" одинаково, он будет считаться новым
 
   const memoraizedObj = React.useMemo(() => ({ name: 'John' }), []); // Мемоизируем объект, чтобы он не пересоздавался
@@ -49,13 +55,14 @@ export default function UseMemo() {
 
   return (
     <>
+      <MermaidChart chart={chart} />
       <>
         <h1>useMemo</h1>
         <h1>Factorial Calculator</h1>
         <input
           type="number"
           value={number}
-          onChange={(e) => setNumber(parseInt(e.target.value))}
+          onChange={e => setNumber(parseInt(e.target.value))}
         />
         <p>Factorial: {result}</p>
         <button onClick={() => setDummy(dummy + 1)}>Re-render</button>
@@ -66,9 +73,11 @@ export default function UseMemo() {
           type="text"
           placeholder="Filter items"
           value={filter}
-          onChange={(e) => setFilter(e.target.value)}
+          onChange={e => setFilter(e.target.value)}
         />
-        <button onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}>
+        <button
+          onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+        >
           Sort {sortOrder === 'asc' ? 'Descending' : 'Ascending'}
         </button>
         <ul>

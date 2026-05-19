@@ -21,15 +21,13 @@ class ImageFinder extends Component {
     error: null,
   };
 
-  componentDidMount(_, prevState) {
-    if (!prevState || prevState.searchQuery !== this.state.searchQuery) {
-      this.getDataImages();
-    }
+  componentDidMount() {
+    this.getDataImages();
   }
 
   handleSubmitSearchQuery = searchQuery => {
     this.setState({ images: [], searchQuery, page: 1 }, () => {
-      this.getDataImages(); // Викликаємо функцію після оновлення стану
+      this.getDataImages();
     });
   };
 
@@ -54,7 +52,7 @@ class ImageFinder extends Component {
           scrollOnLoad();
         }
       } else {
-        // Обработка случая, когда данные не соответствуют ожиданиям
+        // Обработка случая, когда данные не соответствуют ожиданию
         console.error('Invalid data format:', response);
         this.setState({ error: 'Oops! Something went wrong, fella! :)' });
       }

@@ -57,16 +57,16 @@ export class Phonebook extends Component {
     // }
     // А цей метод виводить повідомлення з попередженням що контакт вже існує
 
-    if (contactExists) {
-      window.alert('This contact already exists!');
-    } else if (name && phoneNumber) {
-      const newContact = { name, phoneNumber };
-      this.setState({
-        contacts: [...contacts, newContact],
-        name: '',
-        phoneNumber: '',
-      });
-    }
+    // if (contactExists) {
+    //   window.alert('This contact already exists!');
+    // } else if (name && phoneNumber) {
+    //   const newContact = { name, phoneNumber };
+    //   this.setState({
+    //     contacts: [...contacts, newContact],
+    //     name: '',
+    //     phoneNumber: '',
+    //   });
+    // }
     // Це виклик стандартного повідомлення браузера. Скучно.
 
     if (contactExists) {

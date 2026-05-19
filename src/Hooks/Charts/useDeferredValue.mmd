@@ -1,0 +1,5 @@
+flowchart LR
+    A[⌨️ User types fast] --> B[query updates NOW]
+    B --> C[deferredQuery\nlags behind 🐢]
+    C --> D[Expensive list\nre-renders with lag]
+    B --> E[Input stays fast ✅]

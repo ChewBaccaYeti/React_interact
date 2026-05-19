@@ -1,0 +1,6 @@
+flowchart LR
+    A[⚙️ Render] --> B{Did inputs change?}
+    B -->|No 😴 Skip!| C[Return old answer]
+    B -->|Yes 🔄 Work!| D[Calculate new answer]
+    D --> E[Remember it 📝]
+    E --> F[Return new answer]

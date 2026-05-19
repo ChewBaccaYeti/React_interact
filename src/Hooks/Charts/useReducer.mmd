@@ -1,0 +1,9 @@
+flowchart LR
+    A[🖱️ Click button] --> B[dispatch action]
+    B --> C{action.type?}
+    C -->|increment| D[count + 1 ➕]
+    C -->|decrement| E[count - 1 ➖]
+    C -->|reset| F[count = 0 🔄]
+    D --> G[🖼️ Screen updates]
+    E --> G
+    F --> G

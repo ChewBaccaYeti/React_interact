@@ -1,0 +1,6 @@
+flowchart TD
+    A[📺 Screen appears] --> B[useEffect runs]
+    B --> C[Do extra work\nfetch data / set timer]
+    C --> D{Screen goes away?}
+    D -->|Yes 👋| E[cleanup runs\nclear timer, cancel fetch]
+    D -->|No 🔁| F[Wait for next render]

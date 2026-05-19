@@ -1,40 +1,38 @@
 import React, { Component } from 'react';
-import { ToastContainer } from 'react-toastify';
-import Feedback from 'Components/Feedback/Feedback';
+
 import Phonebook from 'Components/Phonebook/Phonebook';
 import ImageFinder from 'Components/ImageFinder/ImageFinder';
-import UseCallback from 'Hooks/useCallback';
-import UseContext from 'Hooks/useContext'
-import UseEffect from 'Hooks/useEffect';
-import UseMemo from 'Hooks/useMemo';
-import UseReducer from 'Hooks/useReducer';
-import UseRef from 'Hooks/useRef';
-import UseState from 'Hooks/useState';
-import UseTransition from 'Hooks/useTransition';
-import Primitive from 'props/Primitive';
-import Object from 'props/Object';
+import Feedback from 'Components/Feedback/Feedback';
+
 import Array from 'props/Array';
 import Function from 'props/Function';
+import Object from 'props/Object';
+import Primitive from 'props/Primitive';
+
 import Container from 'Container/Container.styled';
-import ErrorBoundary from 'utils/ErrorBoundary';
-import { GlobalStyle } from 'utils/GlobalStyle';
 import styles from './App.module.css'; // module.css
+import { GlobalStyle } from 'utils/GlobalStyle';
+
+import { ToastContainer } from 'react-toastify';
+
+import ErrorBoundary from 'utils/ErrorBoundary';
+import HooksProvider from '../Hooks/Provider/hooksProvider';
 
 class App extends Component {
-// Стейт в классовом компоненте, для передачи пропсов
+  // Стейт в классовом компоненте, для передачи пропсов
   state = {
-    message: "Hello from the parent class component!",
+    message: 'Hello from the parent class component!',
     user: {
-      name: "John Doe",
+      name: 'John Doe',
       age: 28,
-      email: "john.doe@example.com"
+      email: 'john.doe@example.com',
     },
-    items: ['Item 0', 'Item 1', 'Item 2']
+    items: ['Item 0', 'Item 1', 'Item 2'],
   };
 
   // Метод для передачи как пропса
   handleClick = () => {
-    alert("Button clicked from the parent class component!");
+    alert('Button clicked from the parent class component!');
   };
 
   render() {
@@ -42,38 +40,28 @@ class App extends Component {
     const { message, user, items } = this.state;
     return (
       <>
-      <div className={styles.container}>
-        <h1 className={styles.title}>Hello, CSS Modules!</h1>
-      </div>
-        {' '}
-        <ErrorBoundary/>
+        <div className={styles.container}>
+          <h1 className={styles.title}>Hello, CSS Modules, Styled Components, PropTypes, React Hooks and Mermaid Charts!</h1>
+        </div>{' '}
+        <ErrorBoundary />
         <GlobalStyle />
         <Container>
           <Feedback />
           <Phonebook />
         </Container>
-        <ImageFinder />
-
         {/* Hooks practice */}
         <Container>
-          <UseCallback />
-          <UseContext />
-          <UseEffect/>
-          <UseMemo />
-          <UseReducer />
-          <UseRef />
-          <UseState/>
-          <UseTransition/>
+          <HooksProvider />
         </Container>
-
         {/* props practice */}
         <Container>
-          <Primitive message={message}/>
-          <Object user={user}/>
-          <Array items={items}/>
-          <Function onClick={this.handleClick}/>
+          <Primitive message={message} />
+          <Object user={user} />
+          <Array items={items} />
+          <Function onClick={this.handleClick} />
         </Container>
         <ToastContainer />
+        <ImageFinder />
       </>
     );
   }

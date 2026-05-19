@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-function Array({ items }) {
+function ArrayList({ items }) {
     return (
         <>
             <h3>Array Component</h3>
             <ul>
-                {items.map((item, index) =>(
+                {items.map((item, index) => (
                     <li key={index}>{item}</li>
                 ))}
             </ul>
@@ -14,8 +14,8 @@ function Array({ items }) {
     );
 }
 
-Array.propTypes = {
+ArrayList.propTypes = {
     items: PropTypes.array,
 }
 
-export default Array;
+export default ArrayList;
