@@ -27,10 +27,11 @@ function Object({ user }) {
 }
 
 Object.propTypes = {
-    user: PropTypes.object,
-    name: PropTypes.string,
-    age: PropTypes.number,
-    email: PropTypes.string
+    user: PropTypes.shape({
+        name: PropTypes.string,
+        age: PropTypes.number,
+        email: PropTypes.string
+    })
 };
 
 export default Object;

@@ -15,7 +15,6 @@ import { GlobalStyle } from 'utils/GlobalStyle';
 
 import { ToastContainer } from 'react-toastify';
 
-import ErrorBoundary from 'utils/ErrorBoundary';
 import HooksProvider from '../Hooks/Provider/hooksProvider';
 
 class App extends Component {
@@ -43,7 +42,6 @@ class App extends Component {
         <div className={styles.container}>
           <h1 className={styles.title}>Hello, CSS Modules, Styled Components, PropTypes, React Hooks and Mermaid Charts!</h1>
         </div>{' '}
-        <ErrorBoundary />
         <GlobalStyle />
         <Container>
           <Feedback />

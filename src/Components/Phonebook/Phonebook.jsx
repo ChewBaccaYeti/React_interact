@@ -157,10 +157,12 @@ export class Phonebook extends Component {
   }
 }
 
+// Phonebook receives no props — it owns all state internally.
+// phoneNumber is a string (text input value, compared with ===), not a number.
 Phonebook.propTypes = {
   contacts: PropTypes.array,
   name: PropTypes.string,
-  phoneNumber: PropTypes.number,
+  phoneNumber: PropTypes.string,
   filterName: PropTypes.string,
   isDuplicateAlertVisible: PropTypes.bool,
 };

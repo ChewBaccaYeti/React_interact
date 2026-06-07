@@ -1,0 +1,5 @@
+flowchart LR
+    A[External store] -->|subscribe| B[useSyncExternalStore]
+    B --> C[getSnapshot reads value]
+    A -->|store changes| D[emit to listeners]
+    D --> E[React re-renders component]

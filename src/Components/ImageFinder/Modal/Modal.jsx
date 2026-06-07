@@ -11,7 +11,7 @@ export class ModalWindow extends Component {
     window.removeEventListener('keydown', this.handleKeyDown);
   }
 
-  handlekeyDown = e => {
+  handleKeyDown = e => {
     if (e.code === 'Escape') {
       this.props.onClick();
     }

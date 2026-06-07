@@ -1,0 +1,8 @@
+flowchart TD
+    A[Custom hook = function starting with 'use'] --> B[Composes built-in hooks]
+    B --> C[Encapsulates reusable logic]
+    C --> D[useToggle]
+    C --> E[useLocalStorage]
+    C --> F[usePrevious]
+    C --> G[useDebounce]
+    C --> H[useMediaQuery]

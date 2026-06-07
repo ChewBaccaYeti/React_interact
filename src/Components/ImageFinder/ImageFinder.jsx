@@ -57,7 +57,7 @@ class ImageFinder extends Component {
         this.setState({ error: 'Oops! Something went wrong, fella! :)' });
       }
     } catch (error) {
-      this.setState({ error: 'Oops! Something get wrong, fella! :)' });
+      this.setState({ error: 'Oops! Something went wrong, fella! :)' });
       console.error(error);
     } finally {
       this.setState({ isLoading: false });
@@ -92,7 +92,7 @@ class ImageFinder extends Component {
           )}
           {isModalOpen && (
             <ModalWindow
-              largeImageURL={largeImage}
+              largeImage={largeImage}
               onClick={this.toggleShowModal}
             />
           )}

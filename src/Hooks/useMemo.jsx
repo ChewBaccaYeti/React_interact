@@ -62,7 +62,7 @@ export default function UseMemo() {
         <input
           type="number"
           value={number}
-          onChange={e => setNumber(parseInt(e.target.value))}
+          onChange={e => setNumber(parseInt(e.target.value, 10) || 0)}
         />
         <p>Factorial: {result}</p>
         <button onClick={() => setDummy(dummy + 1)}>Re-render</button>

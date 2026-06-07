@@ -21,6 +21,9 @@ import UseEffect from '../useEffect';
 import UseDeferredValue from '../useDeferredValue';
 import UseContext from '../useContext';
 import UseCallback from '../useCallback';
+import UseDebugValue from '../useDebugValue';
+import UseSyncExternalStore from '../useSyncExternalStore';
+import UseCustomHooks from '../useCustomHooks';
 
 export const HOOKS = [
     {
@@ -94,6 +97,24 @@ export const HOOKS = [
         title: 'useTransition',
         desc: 'Marks state update as non-urgent, prevents blocking fast updates',
         Component: UseTransition,
+    },
+    {
+        id: '13',
+        title: 'useDebugValue',
+        desc: 'Labels a custom hook in React DevTools; debug-only, no UI effect',
+        Component: UseDebugValue,
+    },
+    {
+        id: '14',
+        title: 'useSyncExternalStore',
+        desc: 'Subscribes to an external store (Redux, browser APIs) safely under concurrent render',
+        Component: UseSyncExternalStore,
+    },
+    {
+        id: '15',
+        title: 'Custom Hooks',
+        desc: 'Reusable stateful logic: useToggle, useLocalStorage, usePrevious, useDebounce, useMediaQuery',
+        Component: UseCustomHooks,
     },
 ];
 
