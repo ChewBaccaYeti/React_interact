@@ -45,6 +45,7 @@ function CounterReader({ label }) {
     </p>
   );
 }
+CounterReader.propTypes = { label: PropTypes.string.isRequired };
 
 // Подписка на браузерный API (online/offline) — типичный кейс хука
 function useOnlineStatus() {
@@ -87,7 +88,7 @@ export default function UseSyncExternalStore() {
 }
 
 Object.propTypes = {
-    labe: PropTypes.string
+  labe: PropTypes.string,
 };
 
 /*

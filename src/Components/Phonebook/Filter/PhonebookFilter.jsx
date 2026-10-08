@@ -1,6 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+// Фильтр по имени: контролируемый инпут + отфильтрованный список.
+// Фильтрация тут же в компоненте — он самостоятелен относительно родителя.
+
 const PhonebookFilter = ({ filterName, handleFilterChange, contacts }) => {
   const filteredContacts = contacts.filter(contact =>
     contact.name.toLowerCase().includes(filterName.toLowerCase())

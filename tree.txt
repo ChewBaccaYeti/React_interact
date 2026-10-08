@@ -1,0 +1,156 @@
+.
+├── CLAUDE.md
+├── docs
+│   └── superpowers
+│       └── specs
+│           └── 2026-10-08-merge-polygon-reorganize.md
+├── jsconfig.json
+├── package-lock.json
+├── package.json
+├── public
+│   ├── 404.html
+│   ├── favicon.ico
+│   ├── index.html
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   └── robots.txt
+├── README.md
+├── src
+│   ├── API
+│   │   └── images-api.js
+│   ├── App
+│   │   └── App.jsx
+│   ├── Components
+│   │   ├── Feedback
+│   │   │   ├── Buttons
+│   │   │   │   ├── Buttons.jsx
+│   │   │   │   ├── Buttons.styled.jsx
+│   │   │   │   └── index.js
+│   │   │   ├── Feedback.jsx
+│   │   │   ├── Feedback.styled.jsx
+│   │   │   ├── Notifications
+│   │   │   │   ├── index.js
+│   │   │   │   └── Notifications.jsx
+│   │   │   └── Statistics
+│   │   │       ├── index.js
+│   │   │       ├── Statistics.jsx
+│   │   │       └── Statistics.styled.jsx
+│   │   ├── ImageFinder
+│   │   │   ├── Button
+│   │   │   │   ├── Button.jsx
+│   │   │   │   └── Button.styled.jsx
+│   │   │   ├── ImageFinder.jsx
+│   │   │   ├── ImageFinder.styled.jsx
+│   │   │   ├── ImageGallery
+│   │   │   │   ├── ImageGallery.jsx
+│   │   │   │   ├── ImageGallery.styled.jsx
+│   │   │   │   └── ImageGalleryItem
+│   │   │   │       ├── ImageGalleryItem.jsx
+│   │   │   │       └── ImageGalleryItem.styled.jsx
+│   │   │   ├── Loader
+│   │   │   │   └── Loader.jsx
+│   │   │   ├── Searchbar
+│   │   │   │   ├── Searchbar.jsx
+│   │   │   │   └── Searchbar.styled.jsx
+│   │   │   └── useImageSearch.js
+│   │   └── Phonebook
+│   │       ├── AddContactForm
+│   │       │   └── AddContactForm.jsx
+│   │       ├── ContactList
+│   │       │   ├── ContactItem
+│   │       │   │   └── ContactItem.jsx
+│   │       │   └── ContactList.jsx
+│   │       ├── Filter
+│   │       │   └── PhonebookFilter.jsx
+│   │       ├── Phonebook.jsx
+│   │       ├── Phonebook.styled.jsx
+│   │       └── PopUp
+│   │           ├── PopUp.jsx
+│   │           └── PopUp.module.css
+│   ├── Container
+│   │   └── Container.styled.jsx
+│   ├── Examples
+│   │   ├── AsyncStateMachine
+│   │   │   ├── ErrorView.jsx
+│   │   │   ├── index.jsx
+│   │   │   ├── PendingView.jsx
+│   │   │   ├── pokemon-api.js
+│   │   │   ├── PokemonDataView.jsx
+│   │   │   ├── PokemonForm.jsx
+│   │   │   └── PokemonInfo.jsx
+│   │   ├── ExamplesPage.jsx
+│   │   ├── Forms
+│   │   │   ├── FormikDemo.jsx
+│   │   │   └── index.jsx
+│   │   ├── Lifecycle
+│   │   │   ├── Clock.jsx
+│   │   │   └── index.jsx
+│   │   └── Props
+│   │       ├── Array.jsx
+│   │       ├── Function.jsx
+│   │       ├── index.jsx
+│   │       ├── Object.jsx
+│   │       └── Primitive.jsx
+│   ├── Header
+│   │   ├── Header.jsx
+│   │   └── Header.styled.jsx
+│   ├── Hooks
+│   │   ├── Charts
+│   │   │   ├── useCallback.mmd
+│   │   │   ├── useContext.mmd
+│   │   │   ├── useCustomHooks.mmd
+│   │   │   ├── useDebugValue.mmd
+│   │   │   ├── useDeferredValue.mmd
+│   │   │   ├── useEffect.mmd
+│   │   │   ├── useId.mmd
+│   │   │   ├── useImperativeHandle.mmd
+│   │   │   ├── useLayoutEffect.mmd
+│   │   │   ├── useMemo.mmd
+│   │   │   ├── useReducer.mmd
+│   │   │   ├── useRef.mmd
+│   │   │   ├── useState.mmd
+│   │   │   ├── useSyncExternalStore.mmd
+│   │   │   └── useTransition.mmd
+│   │   ├── Provider
+│   │   │   ├── hooksProvider.jsx
+│   │   │   └── Tabs.jsx
+│   │   ├── registry.js
+│   │   ├── useCallback.jsx
+│   │   ├── useContext.jsx
+│   │   ├── useCustomHooks.jsx
+│   │   ├── useDebugValue.jsx
+│   │   ├── useDeferredValue.jsx
+│   │   ├── useEffect.jsx
+│   │   ├── useId.jsx
+│   │   ├── useImperativeHandle.jsx
+│   │   ├── useLayoutEffect.jsx
+│   │   ├── useMemo.jsx
+│   │   ├── useReducer.jsx
+│   │   ├── useRef.jsx
+│   │   ├── useState.jsx
+│   │   ├── useSyncExternalStore.jsx
+│   │   └── useTransition.jsx
+│   ├── index.css
+│   ├── index.js
+│   ├── shared
+│   │   ├── components
+│   │   │   ├── ErrorBoundary
+│   │   │   │   └── ErrorBoundary.jsx
+│   │   │   └── Modal
+│   │   │       ├── Modal.jsx
+│   │   │       └── Modal.styled.jsx
+│   │   └── hooks
+│   │       ├── useDebounce.js
+│   │       ├── useLocalStorage.js
+│   │       ├── useMediaQuery.js
+│   │       ├── usePrevious.js
+│   │       └── useToggle.js
+│   └── utils
+│       ├── GlobalStyle.js
+│       ├── MermaidChart.jsx
+│       └── ScrollOnLoad.js
+├── tailwind.config.js
+└── tree.txt
+
+41 directories, 113 files

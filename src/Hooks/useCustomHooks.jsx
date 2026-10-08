@@ -1,5 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React from 'react';
 import MermaidChart from 'utils/MermaidChart';
+import useToggle from 'shared/hooks/useToggle';
+import useLocalStorage from 'shared/hooks/useLocalStorage';
+import usePrevious from 'shared/hooks/usePrevious';
+import useDebounce from 'shared/hooks/useDebounce';
+import useMediaQuery from 'shared/hooks/useMediaQuery';
 
 const chart = `flowchart TD
     A[Custom hook = function starting with 'use'] --> B[Composes built-in hooks]
@@ -9,66 +14,6 @@ const chart = `flowchart TD
     C --> F[usePrevious]
     C --> G[useDebounce]
     C --> H[useMediaQuery]`;
-
-// --- 1. useToggle: булево состояние + стабильный переключатель ---
-function useToggle(initial = false) {
-  const [on, setOn] = useState(initial);
-  const toggle = useCallback(() => setOn(prev => !prev), []);
-  return [on, toggle];
-}
-
-// --- 2. useLocalStorage: useState, синхронизированный с localStorage ---
-function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
-    try {
-      const stored = window.localStorage.getItem(key);
-      return stored !== null ? JSON.parse(stored) : initialValue;
-    } catch {
-      return initialValue; // повреждённый JSON / приватный режим
-    }
-  });
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* квота переполнена — игнорируем в демо */
-    }
-  }, [key, value]);
-
-  return [value, setValue];
-}
-
-// --- 3. usePrevious: значение с предыдущего рендера ---
-function usePrevious(value) {
-  const ref = useRef();
-  useEffect(() => {
-    ref.current = value; // обновляется ПОСЛЕ рендера, поэтому возвращаем старое
-  }, [value]);
-  return ref.current;
-}
-
-// --- 4. useDebounce: значение, отложенное на delay мс ---
-function useDebounce(value, delay = 400) {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const id = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(id); // сбрасываем таймер при новом вводе
-  }, [value, delay]);
-  return debounced;
-}
-
-// --- 5. useMediaQuery: подписка на CSS media query (вынесено из Tabs.jsx) ---
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const handler = e => setMatches(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [query]);
-  return matches;
-}
 
 export default function UseCustomHooks() {
   const [dark, toggleDark] = useToggle(false);
@@ -84,7 +29,9 @@ export default function UseCustomHooks() {
 
       <section>
         <h2>useToggle</h2>
-        <button onClick={toggleDark}>Mode: {dark ? '🌙 dark' : '☀️ light'}</button>
+        <button onClick={toggleDark}>
+          Mode: {dark ? '🌙 dark' : '☀️ light'}
+        </button>
       </section>
 
       <section>
@@ -94,26 +41,31 @@ export default function UseCustomHooks() {
           onChange={e => setName(e.target.value)}
           placeholder="Type your name (persists on reload)"
         />
-        <p>Stored & debounced (500ms): <strong>{debouncedName || '—'}</strong></p>
-        <p>Previous value: <strong>{prevName ?? '—'}</strong></p>
+        <p>
+          Stored & debounced (500ms): <strong>{debouncedName || '—'}</strong>
+        </p>
+        <p>
+          Previous value: <strong>{prevName ?? '—'}</strong>
+        </p>
       </section>
 
       <section>
         <h2>useMediaQuery</h2>
-        <p>Viewport ≥ 768px: <strong>{isWide ? 'yes' : 'no'}</strong> (resize me)</p>
+        <p>
+          Viewport ≥ 768px: <strong>{isWide ? 'yes' : 'no'}</strong> (resize me)
+        </p>
       </section>
     </div>
   );
 }
 
 /*
-Кастомный хук — это функция, имя которой начинается с "use" и которая
-вызывает другие хуки. Это главный способ переиспользовать логику с состоянием
-между компонентами (вместо HOC/render-props).
+Кастомный хук — функция, имя которой начинается с "use" и которая вызывает
+другие хуки. Главный способ переиспользовать stateful-логику между компонентами
+(вместо HOC/render-props).
 Правила хуков действуют и здесь: вызывать только на верхнем уровне, только из
-React-функций. Кастомные хуки НЕ делят состояние между компонентами — каждый
-вызов создаёт изолированный экземпляр (для общего состояния нужен Context или
-внешний стор + useSyncExternalStore).
-Здесь: useToggle, useLocalStorage, usePrevious, useDebounce, useMediaQuery —
-маленькие, тестируемые, композируемые кирпичики.
+React-функций. Кастомные хуки НЕ делят состояние - каждый вызов создаёт
+изолированный экземпляр (общее состояние - Context или внешний стор +
+useSyncExternalStore).
+Реализации лежат в src/shared/hooks/ - здесь только демонстрация.
 */

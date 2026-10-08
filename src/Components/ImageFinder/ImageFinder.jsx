@@ -1,105 +1,45 @@
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import { Container } from './ImageFinder.styled';
 import { Searchbar } from './Searchbar/Searchbar';
 import { ImageGallery } from './ImageGallery/ImageGallery';
 import { Loader } from './Loader/Loader';
 import { LoadMore } from './Button/Button';
-import { ModalWindow } from './Modal/Modal';
+import Modal from 'shared/components/Modal/Modal';
+import ErrorBoundary from 'shared/components/ErrorBoundary/ErrorBoundary';
+import useImageSearch from './useImageSearch';
 
-import api from 'API/images-api';
-import ErrorBoundary from 'utils/ErrorBoundary';
-import scrollOnLoad from 'utils/ScrollOnLoad';
+// Функциональный компонент — вся логика в кастомном хуке useImageSearch.
+// Модалка теперь общая (shared/components/Modal), контент — <img> в children.
 
-class ImageFinder extends Component {
-  state = {
-    images: [],
-    largeImage: '',
-    searchQuery: '',
-    page: 1,
-    isModalOpen: false,
-    isLoading: false,
-    error: null,
-  };
+const ImageFinder = () => {
+  const { images, isLoading, error, search, loadMore } = useImageSearch();
+  const [largeImage, setLargeImage] = useState('');
 
-  componentDidMount() {
-    this.getDataImages();
-  }
+  const openModal = url => setLargeImage(url);
+  const closeModal = () => setLargeImage('');
 
-  handleSubmitSearchQuery = searchQuery => {
-    this.setState({ images: [], searchQuery, page: 1 }, () => {
-      this.getDataImages();
-    });
-  };
+  const canLoadMore = images.length >= 12;
 
-  getDataImages = async () => {
-    const { searchQuery, page } = this.state;
-
-    this.setState({ isLoading: true });
-
-    try {
-      const response = await api(searchQuery, page);
-
-      if (Array.isArray(response.hits)) {
-        const { hits } = response;
-
-        this.setState(({ images, page }) => ({
-          images: [...images, ...hits],
-          page: page + 1,
-          error: null,
-        }));
-
-        if (page !== 1) {
-          scrollOnLoad();
-        }
-      } else {
-        // Обработка случая, когда данные не соответствуют ожиданию
-        console.error('Invalid data format:', response);
-        this.setState({ error: 'Oops! Something went wrong, fella! :)' });
-      }
-    } catch (error) {
-      this.setState({ error: 'Oops! Something went wrong, fella! :)' });
-      console.error(error);
-    } finally {
-      this.setState({ isLoading: false });
-    }
-  };
-
-  getLargeImage = largeImage => {
-    this.setState({ largeImage, isModalOpen: true });
-  };
-
-  toggleShowModal = () => {
-    this.setState(({ isModalOpen }) => ({ isModalOpen: !isModalOpen }));
-  };
-
-  render() {
-    const { images, largeImage, isModalOpen, isLoading, error } = this.state;
-    const lengthImages = images.length >= 12;
-    const isLoadMoreDisabled = !lengthImages || isLoading;
-
-    return (
-      <ErrorBoundary fallback={<div>Something went wrong</div>}>
-        <Container>
-          <Searchbar onSubmit={this.handleSubmitSearchQuery} />
-          {error}
-          <ImageGallery items={images} getItemClick={this.getLargeImage} />
-          {isLoading && <Loader />}
-          {lengthImages && (
-            <LoadMore
-              onLoadMore={this.getDataImages}
-              disabled={isLoadMoreDisabled}
+  return (
+    <ErrorBoundary fallback={<div>Something went wrong</div>}>
+      <Container>
+        <Searchbar onSubmit={search} />
+        {error}
+        <ImageGallery items={images} getItemClick={openModal} />
+        {isLoading && <Loader />}
+        {canLoadMore && <LoadMore onLoadMore={loadMore} disabled={isLoading} />}
+        {largeImage && (
+          <Modal onClose={closeModal}>
+            <img
+              src={largeImage}
+              alt=""
+              style={{ maxWidth: '100%', display: 'block' }}
             />
-          )}
-          {isModalOpen && (
-            <ModalWindow
-              largeImage={largeImage}
-              onClick={this.toggleShowModal}
-            />
-          )}
-        </Container>
-      </ErrorBoundary>
-    );
-  }
-}
+          </Modal>
+        )}
+      </Container>
+    </ErrorBoundary>
+  );
+};
 
 export default ImageFinder;

@@ -1,0 +1,19 @@
+# Default owner — all files unless overridden below
+*                               @ChewBaccaYeti
+
+# CI / repo infra
+/.github/                       @ChewBaccaYeti
+/.github/workflows/             @ChewBaccaYeti
+/.github/CODEOWNERS             @ChewBaccaYeti
+
+# Docs
+/README.md                      @ChewBaccaYeti
+/CLAUDE.md                      @ChewBaccaYeti
+/docs/                          @ChewBaccaYeti
+
+# App source
+/src/                           @ChewBaccaYeti
+/src/Hooks/                     @ChewBaccaYeti
+/src/Examples/                  @ChewBaccaYeti
+/src/shared/                    @ChewBaccaYeti
+/src/Components/                @ChewBaccaYeti

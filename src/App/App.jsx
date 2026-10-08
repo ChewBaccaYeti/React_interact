@@ -1,68 +1,49 @@
-import React, { Component } from 'react';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
+import Header from '../Header/Header';
+import HooksProvider from '../Hooks/Provider/hooksProvider';
+import ExamplesPage from '../Examples/ExamplesPage';
 import Phonebook from 'Components/Phonebook/Phonebook';
 import ImageFinder from 'Components/ImageFinder/ImageFinder';
 import Feedback from 'Components/Feedback/Feedback';
-
-import Array from 'props/Array';
-import Function from 'props/Function';
-import Object from 'props/Object';
-import Primitive from 'props/Primitive';
-
 import Container from 'Container/Container.styled';
-import styles from './App.module.css'; // module.css
 import { GlobalStyle } from 'utils/GlobalStyle';
 
-import { ToastContainer } from 'react-toastify';
+// App — функциональный, тонкий. Регистрирует маршруты и глобальный layout.
+// Hooks — главная; остальное — отдельные роуты. ToastContainer глобальный —
+// им пользуются и Pokemon demo, и возможные будущие экраны.
 
-import HooksProvider from '../Hooks/Provider/hooksProvider';
-
-class App extends Component {
-  // Стейт в классовом компоненте, для передачи пропсов
-  state = {
-    message: 'Hello from the parent class component!',
-    user: {
-      name: 'John Doe',
-      age: 28,
-      email: 'john.doe@example.com',
-    },
-    items: ['Item 0', 'Item 1', 'Item 2'],
-  };
-
-  // Метод для передачи как пропса
-  handleClick = () => {
-    alert('Button clicked from the parent class component!');
-  };
-
-  render() {
-    // Деструктуризация объекта из состояния для передачи пропсов
-    const { message, user, items } = this.state;
-    return (
-      <>
-        <div className={styles.container}>
-          <h1 className={styles.title}>Hello, CSS Modules, Styled Components, PropTypes, React Hooks and Mermaid Charts!</h1>
-        </div>{' '}
-        <GlobalStyle />
-        <Container>
-          <Feedback />
-          <Phonebook />
-        </Container>
-        {/* Hooks practice */}
-        <Container>
-          <HooksProvider />
-        </Container>
-        {/* props practice */}
-        <Container>
-          <Primitive message={message} />
-          <Object user={user} />
-          <Array items={items} />
-          <Function onClick={this.handleClick} />
-        </Container>
-        <ToastContainer />
-        <ImageFinder />
-      </>
-    );
-  }
+export default function App() {
+  return (
+    <>
+      <GlobalStyle />
+      <Header />
+      <Routes>
+        <Route path="/" element={<HooksProvider />} />
+        <Route path="/examples" element={<ExamplesPage />} />
+        <Route
+          path="/phonebook"
+          element={
+            <Container>
+              <Phonebook />
+            </Container>
+          }
+        />
+        <Route path="/image-finder" element={<ImageFinder />} />
+        <Route
+          path="/feedback"
+          element={
+            <Container>
+              <Feedback />
+            </Container>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <ToastContainer position="top-right" autoClose={4000} theme="dark" />
+    </>
+  );
 }
-
-export default App;
