@@ -1,10 +1,9 @@
-# React Learning Repo
+# React Repo
 
-Personal React sandbox / reference database. Demonstrates every common hook,
+Personal React reference database. Demonstrates every common hook,
 class vs function components, three coexisting styling systems, Context-driven
 tabbed UI, live Mermaid diagrams, async state-machine fetching, Formik forms,
-and class-lifecycle patterns. **Not a production app** — readability and
-didactic value beat optimization.
+and class-lifecycle patterns.
 
 Live demo: <https://ChewBaccaYeti.github.io/React/>
 
