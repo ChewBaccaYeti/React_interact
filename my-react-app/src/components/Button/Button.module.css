@@ -1,0 +1,9 @@
+.button {
+    background-color: rgba(192, 132, 252, 0.5);
+    border: 1.5px solid #c084fc;
+    border-radius: 6px;
+    color: #08060d;
+    cursor: pointer;
+    padding: 6px;
+    margin: 2px;
+}
