@@ -2,9 +2,12 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import './App.css'
+
 import Banner from './components/Banner/Banner';
 import Button from './components/Button/Button'
-import './App.css'
+import Cards from './components/Cards/Cards';
+import Student from './components/Cards/Student/Student';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -26,6 +29,14 @@ function App() {
 
           <Banner></Banner>
           <Button></Button>
+          <Cards></Cards>
+          <div style={{display: 'flex', flexDirection:'column', gap: '4px'}}>
+          <Student name="SpongeBob" age={30} isStudent={true}></Student>
+          <Student name="Squidward" age={50} isStudent={false}></Student>
+          <Student name="Patrick" age={36} isStudent={false}></Student>
+          <Student name="Sandy" age={28} isStudent={true}></Student>
+          <Student />
+          </div>
 
           {/* End of maintain */}
         </div>
