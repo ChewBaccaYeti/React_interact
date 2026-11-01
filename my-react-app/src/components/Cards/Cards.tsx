@@ -16,7 +16,7 @@ export default function Cards() {
     };
 
     return (
-        <ul style={{ listStyleType: 'none', padding: '0px' }}>
+        <ul style={{ listStyleType: 'none', padding: '0px', display: 'flex', flexDirection: 'column', gap: '6px', }}>
             {students.map(
                 (student) => (
                     <li key={student.id}><div style={styles}>{student.name}</div></li>
