@@ -14,18 +14,17 @@ export default function Greeting(props: any) {
     //     return <h2>Please log in to continue</h2>
     // }
 
-    const loggedIn = 
+    const loggedIn =
         <h2 className={styles.welcome_message}>
             Welcome {props.username}, you are logged in!
         </h2>
 
-    const loginPrompt = 
+    const loginPrompt =
         <h2 className={styles.login_prompt}>
             Please log in to continue.
         </h2>
 
-    return (props.isLoggedIn ? loggedIn : loginPrompt
-    )
+    return (props.isLoggedIn ? loggedIn : loginPrompt)
 };
 
 Greeting.propTypes = {

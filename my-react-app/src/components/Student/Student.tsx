@@ -6,9 +6,9 @@ export default function Student(props: any) {
         border: '1.5px solid #c084fc',
         borderRadius: '6px',
         color: '#08060d',
-        padding: '4px',
-        margin: '2px',
-    };
+        padding: '1em',
+        margin: '0.5em',
+    }
 
     return (
         <div style={styles}>

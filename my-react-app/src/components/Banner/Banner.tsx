@@ -6,7 +6,7 @@ export default function Banner() {
         borderRadius: '4px',
         color: '#08060d',
         padding: '1em',
-        margin: '1em',
+        margin: '0.5em',
     }
 
     return (<div style={styles}>This is a banner with inline styles</div>)
