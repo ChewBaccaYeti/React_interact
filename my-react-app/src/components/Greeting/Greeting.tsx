@@ -1,5 +1,5 @@
-import styles from './Greeting.module.css'
-import PropTypes from 'prop-types'
+import styles from './Greeting.module.css';
+import PropTypes from 'prop-types';
 
 // interface GreetingsType {
 //     isLoggedIn: boolean;
@@ -28,11 +28,11 @@ export default function Greeting(props: any) {
     )
 };
 
-Greeting.proptypes = {
+Greeting.propTypes = {
     isLoggedIn: PropTypes.bool,
     username: PropTypes.string,
-}
+};
 Greeting.defaultProps = {
     isLoggedIn: false,
     username: 'Guest',
-}
+};
