@@ -11,7 +11,9 @@ import Student from './components/Student/Student'
 import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
 
+
 import { fruits, vegetables } from './store/store'
+import MyComponent from './components/MyComponent/MyComponent.js';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -29,6 +31,7 @@ function App() {
           {/* <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p> */}
+
           {/* Maintain here */}
 
           <Banner></Banner>
@@ -51,6 +54,9 @@ function App() {
             {fruits.length > 0 ? <List items={fruits} category='Fruits' /> : null}
             {vegetables.length > 0 && <List items={vegetables} category='Vegetables' />}
           </div>
+
+          <MyComponent/>
+
           {/* End of maintain */}
         </div>
         <button
