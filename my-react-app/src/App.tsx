@@ -4,12 +4,12 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
-import Banner from './components/Banner/Banner';
-import Button from './components/Button/Button'
-import Cards from './components/Cards/Cards';
-import Student from './components/Student/Student';
+import Banner from './components/Banner/Banner'
+import Button from './components/Button/Button.jsx'
+import Cards from './components/Cards/Cards'
+import Student from './components/Student/Student'
 import Greeting from './components/Greeting/Greeting'
-import List from './components/List/List';
+import List from './components/List/List'
 
 import { fruits, vegetables } from './store/store'
 
@@ -32,7 +32,7 @@ function App() {
           {/* Maintain here */}
 
           <Banner></Banner>
-          <Button></Button>
+          <Button />
 
           <Cards></Cards>
 
@@ -47,9 +47,10 @@ function App() {
           <Greeting isLoggedIn={true} username='Venedykt' /> {/*//? Switcher */}
 
           {/*//? Same logic */}
-          {fruits.length > 0 ? <List items={fruits} category='Fruits' /> : null}
-          {vegetables.length > 0 && <List items={vegetables} category='Vegetables' />}
-
+          <div className='flex flex-col justify-center items-center gap-2 text-gray-800'>
+            {fruits.length > 0 ? <List items={fruits} category='Fruits' /> : null}
+            {vegetables.length > 0 && <List items={vegetables} category='Vegetables' />}
+          </div>
           {/* End of maintain */}
         </div>
         <button
