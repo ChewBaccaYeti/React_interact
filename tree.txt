@@ -5,6 +5,46 @@
 │       └── specs
 │           └── 2026-10-08-merge-polygon-reorganize.md
 ├── jsconfig.json
+├── my-react-app
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── App.css
+│   │   ├── App.tsx
+│   │   ├── assets
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components
+│   │   │   ├── Banner
+│   │   │   │   └── Banner.tsx
+│   │   │   ├── Button
+│   │   │   │   ├── Button.jsx
+│   │   │   │   └── Button.module.css
+│   │   │   ├── Cards
+│   │   │   │   └── Cards.tsx
+│   │   │   ├── Greeting
+│   │   │   │   ├── Greeting.module.css
+│   │   │   │   └── Greeting.tsx
+│   │   │   ├── List
+│   │   │   │   └── List.tsx
+│   │   │   ├── MyComponent
+│   │   │   │   └── MyComponent.tsx
+│   │   │   └── Student
+│   │   │       └── Student.tsx
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   └── store
+│   │       └── store.ts
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
 ├── package-lock.json
 ├── package.json
 ├── public
@@ -153,4 +193,4 @@
 ├── tailwind.config.js
 └── tree.txt
 
-41 directories, 113 files
+54 directories, 140 files
