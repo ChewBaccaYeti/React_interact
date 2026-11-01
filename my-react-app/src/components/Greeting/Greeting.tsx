@@ -24,7 +24,18 @@ export default function Greeting(props: any) {
             Please log in to continue.
         </h2>
 
-    return (props.isLoggedIn ? loggedIn : loginPrompt)
+    return (
+        <div className='flex flex-col text-gray-800 gap-2 bg-gray-400 border-2 border-gray-600 rounded-lg p-1 m-0.5'>
+            {props.isLoggedIn ? loggedIn : loginPrompt}
+
+            <button
+                className='flex flex-col bg-purple-200 border-2 border-purple-400 rounded-lg p-4 m-2'
+                onClick={props.onToggleLogin}
+            >
+                {props.isLoggedIn ? 'Log Out' : 'Log In'}
+            </button>
+        </div>
+    )
 };
 
 Greeting.propTypes = {

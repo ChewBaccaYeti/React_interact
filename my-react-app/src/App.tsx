@@ -17,6 +17,11 @@ import MyComponent from './components/MyComponent/MyComponent.js';
 
 function App() {
   const [count, setCount] = useState(0)
+  const [logged, setLogged] = useState(false)
+
+  const updateLogin = () => {
+    setLogged(!logged)
+  }
 
   return (
     <>
@@ -32,8 +37,7 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p> */}
 
-          {/* Maintain here */}
-
+          {/*//! Maintain here */}
           <Banner></Banner>
           <Button />
 
@@ -47,7 +51,7 @@ function App() {
             <Student />
           </div>
 
-          <Greeting isLoggedIn={true} username='Venedykt' /> {/*//? Switcher */}
+          <Greeting isLoggedIn={logged} onToggleLogin={updateLogin} username='Venedykt' /> {/*//? Switcher */}
 
           {/*//? Same logic */}
           <div className='flex flex-col justify-center items-center gap-2 text-gray-800'>
@@ -55,9 +59,8 @@ function App() {
             {vegetables.length > 0 && <List items={vegetables} category='Vegetables' />}
           </div>
 
-          <MyComponent/>
-
-          {/* End of maintain */}
+          <MyComponent />
+          {/*//! End of maintain */}
         </div>
         <button
           type='button'
