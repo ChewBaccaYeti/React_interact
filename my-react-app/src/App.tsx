@@ -9,6 +9,9 @@ import Button from './components/Button/Button'
 import Cards from './components/Cards/Cards';
 import Student from './components/Student/Student';
 import Greeting from './components/Greeting/Greeting'
+import List from './components/List/List';
+
+import { fruits, vegetables } from './store/store'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -32,6 +35,7 @@ function App() {
           <Button></Button>
 
           <Cards></Cards>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <Student name='SpongeBob' age={30} isStudent={true}></Student>
             <Student name='Squidward' age={50} isStudent={false}></Student>
@@ -39,7 +43,12 @@ function App() {
             <Student name='Sandy' age={28} isStudent={true}></Student>
             <Student />
           </div>
-          <Greeting isLoggedIn={true} username='Venedykt'/> {/* Switcher */}
+
+          <Greeting isLoggedIn={true} username='Venedykt' /> {/*//? Switcher */}
+
+          {/*//? Same logic */}
+          {fruits.length > 0 ? <List items={fruits} category='Fruits' /> : null}
+          {vegetables.length > 0 && <List items={vegetables} category='Vegetables' />}
 
           {/* End of maintain */}
         </div>
