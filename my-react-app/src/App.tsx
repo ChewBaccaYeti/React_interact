@@ -10,6 +10,7 @@ import Cards from './components/Cards/Cards'
 import Student from './components/Student/Student'
 import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
+import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
 
 
 import { fruits, vegetables } from './store/store'
@@ -60,6 +61,7 @@ function App() {
           </div>
 
           <MyComponent />
+          <OnChangeComponent/>
           {/*//! End of maintain */}
         </div>
         <button
