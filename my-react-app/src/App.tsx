@@ -11,6 +11,7 @@ import Student from './components/Student/Student'
 import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
 import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
+import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
 
 
 import { fruits, vegetables } from './store/store'
@@ -62,6 +63,8 @@ function App() {
 
           <MyComponent />
           <OnChangeComponent/>
+
+          <ColorPicker />
           {/*//! End of maintain */}
         </div>
         <button

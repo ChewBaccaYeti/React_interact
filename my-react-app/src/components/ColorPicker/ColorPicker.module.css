@@ -1,0 +1,16 @@
+.color_picker__container {
+    width: 25%;
+    margin: 1em;
+    padding: 0.5em;
+    border: 2px solid #08060d;
+    border-radius: 0.5em;
+}
+input[type="color"] {
+    margin: 0.25em;
+    padding: 0.25em;
+    border: 0.25em solid darkblue;
+    border-radius: 0.25em;
+    background-color: goldenrod;
+    width: 110px;
+    height: 55px;
+}
