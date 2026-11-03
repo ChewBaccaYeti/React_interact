@@ -12,6 +12,7 @@ import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
 import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
 import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
+import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
 
 
 import { fruits, vegetables } from './store/store'
@@ -62,6 +63,7 @@ function App() {
           </div>
 
           <MyComponent />
+          <UpdaterFunc/>
           <OnChangeComponent/>
 
           <ColorPicker />
