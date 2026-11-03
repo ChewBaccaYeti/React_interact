@@ -60,23 +60,23 @@ function OnChangeComponent() {
                     </span>
                 </li>
                 <li className='flex flex-col gap-2'>
-                    <label>Pick Up
+                    <label>Pick Up[
                         <input
                             type='radio' value='Pick Up'
                             checked={shipping === 'Pick Up'}
-                            onChange={handleShippingChange} />
+                            onChange={handleShippingChange} />]
                     </label>
-                    <label>Delivery
+                    <label>Delivery[
                         <input
                             type='radio' value='Delivery'
                             checked={shipping === 'Delivery'}
-                            onChange={handleShippingChange} />
+                            onChange={handleShippingChange} />]
                     </label>
-                    <label>Exchange
+                    <label>Exchange[
                         <input
                             type='radio' value='Exchange'
                             checked={shipping === 'Exchange'}
-                            onChange={handleShippingChange} />
+                            onChange={handleShippingChange} />]
                     </label>
                     <span className='border border-b-4 border-purple-500 rounded-lg p-1'>
                         {shipping}
