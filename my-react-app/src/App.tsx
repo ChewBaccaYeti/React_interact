@@ -5,13 +5,15 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 
 import Banner from './components/Banner/Banner'
-import Button from './components/Button/Button.jsx'
 import Cards from './components/Cards/Cards'
-import Student from './components/Student/Student'
 import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
-import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
+import Student from './components/Student/Student'
+
+import ArrayStateUpdate from './components/ArrayStateUpdate/ArrayStateUpdate.jsx'
+import Button from './components/Button/Button.jsx'
 import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
+import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
 import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
 
 
@@ -41,16 +43,16 @@ function App() {
           </p> */}
 
           {/*//! Maintain here */}
-          <Banner></Banner>
+          <Banner />
           <Button />
 
-          <Cards></Cards>
+          <Cards />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Student name='SpongeBob' age={30} isStudent={true}></Student>
-            <Student name='Squidward' age={50} isStudent={false}></Student>
-            <Student name='Patrick' age={36} isStudent={false}></Student>
-            <Student name='Sandy' age={28} isStudent={true}></Student>
+            <Student name='SpongeBob' age={30} isStudent={true} />
+            <Student name='Squidward' age={50} isStudent={false} />
+            <Student name='Patrick' age={36} isStudent={false} />
+            <Student name='Sandy' age={28} isStudent={true} />
             <Student />
           </div>
 
@@ -63,8 +65,9 @@ function App() {
           </div>
 
           <MyComponent />
-          <UpdaterFunc/>
-          <OnChangeComponent/>
+          <UpdaterFunc />
+          <ArrayStateUpdate />
+          <OnChangeComponent />
 
           <ColorPicker />
           {/*//! End of maintain */}
