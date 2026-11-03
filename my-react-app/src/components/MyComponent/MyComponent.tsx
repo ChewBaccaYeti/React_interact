@@ -28,33 +28,33 @@ export default function MyComponent() {
     ]
 
     return (
-        <div className='flex flex-col text-gray-800 gap-2 bg-purple-200 border-2 border-purple-400 rounded-lg p-4 m-2'>
+        <div className='flex flex-col text-[#f4f3ec] gap-2 bg-[#08060d] border-2 border-[#c084fc] rounded-lg p-4 m-2'>
             <p><b>Name: {name}</b></p>
             <button
-                className='bg-purple-400 border-2 border-purple-600 rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-600 hover:border-purple-800 transition'
+                className='bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-400 hover:border-purple-600 transition'
                 type='button'
                 onClick={updateName}>
                 Set name
             </button>
             <p><b>Age: {age}</b></p>
             <button
-                className='bg-purple-400 border-2 border-purple-600 rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-600 hover:border-purple-800 transition'
+                className='bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-400 hover:border-purple-600 transition'
                 type='button'
                 onClick={updateAge}>
                 Set age
             </button>
             <p><b>Status: {isEmployed ? 'Employed/Yes' : 'Not employed/No'}</b></p>
             <button
-                className='bg-purple-400 border-2 border-purple-600 rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-600 hover:border-purple-800 transition'
+                className='bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-1 m-0.5 cursor-pointer hover:bg-purple-400 hover:border-purple-600 transition'
                 type='button'
                 onClick={updateStatus}>
                 Set status
             </button>
-            <div className='flex flex-row justify-center items-center gap-2 bg-green-200 border-2 border-green-400 rounded-lg p-4 m-2'>
+            <div className='flex flex-row justify-center items-center gap-2 bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-4 m-2'>
                 {counterObj.map((btn, index) => (
                     <button
                     key={index}
-                    className='bg-gray-400 border-2 border-gray-600 rounded-lg p-1 m-0.5 cursor-pointer hover:bg-gray-600 hover:border-gray-800 transition'
+                    className='bg-[#08060d] border-2 border-[#f4f3ec] rounded-lg p-1 m-0.5 cursor-pointer hover:bg-gray-600 hover:border-gray-800 transition'
                     type='button'
                     onClick={btn.action}>
                         {btn.label}

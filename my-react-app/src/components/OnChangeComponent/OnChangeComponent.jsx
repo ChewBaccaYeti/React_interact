@@ -24,30 +24,30 @@ function OnChangeComponent() {
     }
 
     return (
-        <div>
+        <div className='flex flex-col text-[#f4f3ec] gap-2 bg-[#08060d] border-2 border-[#c084fc] rounded-lg p-4 m-2'>
             <ul className='flex flex-col gap-2 justify-center items-center'>
                 <li className='flex flex-col gap-2'>
                     <label for='name'>My name is {name}</label>
                     <input
-                        className='border border-b-4 border-purple-500 rounded-lg p-1'
+                        className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'
                         id='name' type='text' value={name} onChange={handleNameChange} />
                 </li>
                 <li className='flex flex-col gap-2'>
                     <label for='quantity'>My quantity is {quantity}</label>
                     <input
-                        className='border border-b-4 border-purple-500 rounded-lg p-1'
+                        className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'
                         id='quantity' type='number' value={quantity} onChange={handleQuantityChange} />
                 </li>
                 <li className='flex flex-col gap-2'>
                     <label for='comment'>My comment is {comment}</label>
                     <textarea
-                        className='border border-b-4 border-purple-500 rounded-lg p-1'
+                        className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'
                         id='comment' type='text' spellCheck='true' placeholder='Leave a comment.' value={comment} onChange={handleCommentChange} />
                 </li>
                 <li className='flex flex-col gap-2'>
                     <label for='payment'>Select an option: </label>
                     <select
-                        className='border border-b-4 border-purple-500 rounded-lg p-1'
+                        className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'
                         id='payment' value={payment} onChange={handlePaymentChange}>
                         <option value=''>Select an option</option>
                         <option value='Visa'>Visa</option>
@@ -55,7 +55,7 @@ function OnChangeComponent() {
                         <option value='Debit'>Debit</option>
                         <option value='Giftcard'>Giftcard</option>
                     </select>
-                    <span className='border border-b-4 border-purple-500 rounded-lg p-1'>
+                    <span className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'>
                         {payment}
                     </span>
                 </li>
@@ -78,7 +78,7 @@ function OnChangeComponent() {
                             checked={shipping === 'Exchange'}
                             onChange={handleShippingChange} />]
                     </label>
-                    <span className='border border-b-4 border-purple-500 rounded-lg p-1'>
+                    <span className='border border-b-4 border-[#c084fc] rounded-lg p-4 m-2'>
                         {shipping}
                     </span>
                 </li>

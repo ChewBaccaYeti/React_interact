@@ -25,11 +25,11 @@ export default function Greeting(props: any) {
         </h2>
 
     return (
-        <div className='flex flex-col text-gray-800 gap-2 bg-gray-400 border-2 border-gray-600 rounded-lg p-1 m-0.5'>
+        <div className='flex flex-col text-[#08060d] gap-2 bg-[#08060d] border-2 border-[#c084fc] rounded-lg p-1 m-0.5'>
             {props.isLoggedIn ? loggedIn : loginPrompt}
 
             <button
-                className='flex flex-col bg-purple-200 border-2 border-purple-400 rounded-lg p-4 m-2'
+                className='flex flex-col bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-4 m-2'
                 onClick={props.onToggleLogin}
             >
                 {props.isLoggedIn ? 'Log Out' : 'Log In'}

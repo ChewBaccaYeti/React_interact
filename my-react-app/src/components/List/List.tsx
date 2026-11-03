@@ -32,7 +32,7 @@ function List(props: any) {
     )
 
     return (
-        <div className='flex flex-col gap-2 bg-purple-200 border-2 border-purple-400 rounded-lg p-4 m-2'>
+        <div className='flex flex-col gap-2 text-[#08060d] bg-[#C084FC80] border-2 border-[#c084fc] rounded-lg p-4 m-2'>
             <h3 className='font-bold'>{category}</h3>
             <ol><b>General list:</b> {listItems}</ol> <br />
             <ul><b>Low calories list:</b> {lowCalfruitsList}</ul> <br />
