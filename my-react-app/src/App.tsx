@@ -10,6 +10,8 @@ import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
 import Student from './components/Student/Student'
 
+// errors indicated because of .jsx files format, ignore them, Vencho!
+import ArrayOfObjectsUpdate from './components/ArrayOfObjectsUpdate/ArrayOfObjectsUpdate.jsx'
 import ArrayStateUpdate from './components/ArrayStateUpdate/ArrayStateUpdate.jsx'
 import Button from './components/Button/Button.jsx'
 import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
@@ -42,7 +44,7 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p> */}
 
-          {/*//! Maintain here */}
+          {/* ==================== //! Maintain here */} 
           <Banner />
           <Button />
 
@@ -67,10 +69,11 @@ function App() {
           <MyComponent />
           <UpdaterFunc />
           <ArrayStateUpdate />
+          <ArrayOfObjectsUpdate />
           <OnChangeComponent />
 
           <ColorPicker />
-          {/*//! End of maintain */}
+          {/*//! End of maintain ==================== */}
         </div>
         <button
           type='button'
