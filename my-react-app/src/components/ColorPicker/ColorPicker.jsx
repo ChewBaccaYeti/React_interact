@@ -9,7 +9,7 @@ export default function ColorPicker() {
     }
 
     return (
-        <div className='flex flex-col justify-center items-center text-[#08060d] bg-[#f4f3ec] rounded-xl shadow-2xl m-4 p-2'>
+        <div className='flex flex-col justify-center items-center text-[#08060d] bg-[#f4f3ec] rounded-xl shadow-xl m-4 p-2'>
             <h1>Color Picker</h1>
             <div
                 className='flex flex-col justify-center items-center rounded-lg shadow-lg'
