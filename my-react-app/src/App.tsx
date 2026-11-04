@@ -16,6 +16,7 @@ import ArrayStateUpdate from './components/ArrayStateUpdate/ArrayStateUpdate.jsx
 import Button from './components/Button/Button.jsx'
 import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
 import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
+import ToDoList from './components/ToDoList/ToDoList.jsx'
 import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
 
 
@@ -67,12 +68,14 @@ function App() {
           </div>
 
           <MyComponent />
-          <UpdaterFunc />
           <ArrayStateUpdate />
           <ArrayOfObjectsUpdate />
           <OnChangeComponent />
 
+          <UpdaterFunc />
           <ColorPicker />
+
+          <ToDoList />
           {/*//! End of maintain ==================== */}
         </div>
         <button
