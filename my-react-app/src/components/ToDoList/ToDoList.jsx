@@ -33,7 +33,7 @@ export default function ToDoList() {
 
     return (
         <div className='flex flex-col justify-center items-center bg-[#f4f3ec] rounded-xl shadow-2xl text-[#08060d] m-4 p-2'>
-            <h1>To-Do-List</h1>
+            <h1 className='text-[#08060d]!'>To-Do-List</h1>
             <div>
                 <input className='bg-[#f4f3ec] border-2 border-[#08060d] rounded-lg p-1 m-0.5 cursor-auto hover:bg-gray-400 transition'
                     type='text' placeholder='Enter the task...' value={newTask} onChange={handleInputChange} />
