@@ -1,5 +1,4 @@
 export default function Cards() {
-
     const students = [
         { id: 'S1', name: 'Alice' },
         { id: 'S2', name: 'Bob' },

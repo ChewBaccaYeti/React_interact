@@ -41,7 +41,7 @@ export default function UpdaterFunc() {
     }
 
     return (
-        <div className='flex flex-col gap-2 m-1 p-1 border-2 border-amber-500 rounded-lg bg-blue-300 text-[#08060d]'>
+        <div className='flex flex-col gap-2 m-1 p-1 border-2 border-amber-500 rounded-lg shadow-lg bg-blue-300 text-[#08060d]'>
             <span className='underline'>Count: {count}</span>
             <div className='flex flex-row justify-center items-center gap-2'>
                 <button button className={btnStyle} onClick={decrement} > decrement</button >

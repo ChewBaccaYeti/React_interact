@@ -9,25 +9,25 @@ export default function ColorPicker() {
     }
 
     return (
-        <div className='flex flex-col justify-center items-center rounded-xl shadow-xl m-4 p-2'>
+        <div className='flex flex-col justify-center items-center text-[#08060d] bg-[#f4f3ec] rounded-xl shadow-2xl m-4 p-2'>
             <h1>Color Picker</h1>
             <div
-                className='flex flex-col justify-center items-center border-2 border-[#08060d] rounded-lg shadow-lg'
+                className='flex flex-col justify-center items-center rounded-lg shadow-lg'
                 style={{
                     backgroundColor: color,
                     borderRadius: '0.5rem',
                     padding: '1rem',
-                    marginBottom: '0.25rem',
+                    margin: '1rem',
                     width: '300px',
                     height: '300px',
                 }}>
                 <span style={{
                     backgroundColor: color,
-                    border: `0.25em solid #FFF`,
+                    border: `0.25em solid #f4f3ec`,
                     borderRadius: '0.5rem',
-                    color: '#000',
-                    padding: '0.25rem',
-                    margin: '0.25rem',
+                    color: '#08060d',
+                    padding: '1rem',
+                    margin: '1rem',
                 }}>selected color is: {color}</span>
             </div>
             <div className={styles.color_picker__container}>

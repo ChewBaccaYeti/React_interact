@@ -1,7 +1,6 @@
 import styles from './Button.module.css';
 
 export default function Button() {
-
     let count = 0;
     const handleClick = (name) => {
         if (count < 3) {
