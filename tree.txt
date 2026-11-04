@@ -17,10 +17,15 @@
 │   │   ├── App.css
 │   │   ├── App.tsx
 │   │   ├── assets
+│   │   │   ├── daniele-colucci.jpg
 │   │   │   ├── hero.png
 │   │   │   ├── react.svg
 │   │   │   └── vite.svg
 │   │   ├── components
+│   │   │   ├── ArrayOfObjectsUpdate
+│   │   │   │   └── ArrayOfObjectsUpdate.jsx
+│   │   │   ├── ArrayStateUpdate
+│   │   │   │   └── ArrayStateUpdate.jsx
 │   │   │   ├── Banner
 │   │   │   │   └── Banner.tsx
 │   │   │   ├── Button
@@ -28,6 +33,12 @@
 │   │   │   │   └── Button.module.css
 │   │   │   ├── Cards
 │   │   │   │   └── Cards.tsx
+│   │   │   ├── ColorPicker
+│   │   │   │   ├── ColorPicker.jsx
+│   │   │   │   └── ColorPicker.module.css
+│   │   │   ├── DigitalClocks
+│   │   │   │   ├── DigitalClocks.jsx
+│   │   │   │   └── DigitalClocks.module.css
 │   │   │   ├── Greeting
 │   │   │   │   ├── Greeting.module.css
 │   │   │   │   └── Greeting.tsx
@@ -35,8 +46,14 @@
 │   │   │   │   └── List.tsx
 │   │   │   ├── MyComponent
 │   │   │   │   └── MyComponent.tsx
-│   │   │   └── Student
-│   │   │       └── Student.tsx
+│   │   │   ├── OnChangeComponent
+│   │   │   │   └── OnChangeComponent.jsx
+│   │   │   ├── Student
+│   │   │   │   └── Student.tsx
+│   │   │   ├── ToDoList
+│   │   │   │   └── ToDoList.jsx
+│   │   │   └── UpdaterFunc
+│   │   │       └── UpdaterFunc.jsx
 │   │   ├── index.css
 │   │   ├── main.tsx
 │   │   └── store
@@ -193,4 +210,4 @@
 ├── tailwind.config.js
 └── tree.txt
 
-54 directories, 140 files
+61 directories, 150 files
