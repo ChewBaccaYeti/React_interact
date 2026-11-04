@@ -6,8 +6,10 @@ import './App.css'
 
 import Banner from './components/Banner/Banner'
 import Cards from './components/Cards/Cards'
+import DigitalClocks from './components/DigitalClocks/DigitalClocks.jsx'
 import Greeting from './components/Greeting/Greeting'
 import List from './components/List/List'
+import MyComponent from './components/MyComponent/MyComponent'
 import Student from './components/Student/Student'
 
 // errors indicated because of .jsx files format, ignore them, Vencho!
@@ -19,9 +21,7 @@ import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.
 import ToDoList from './components/ToDoList/ToDoList.jsx'
 import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
 
-
 import { fruits, vegetables } from './store/store'
-import MyComponent from './components/MyComponent/MyComponent.js';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -76,6 +76,7 @@ function App() {
           <ColorPicker />
 
           <ToDoList />
+          <DigitalClocks />
           {/*//! End of maintain ==================== */}
         </div>
         <button
