@@ -20,6 +20,7 @@ import ComponentIndex from './components/NestedContext/ComponentIndex.jsx'
 import DigitalClocks from './components/DigitalClocks/DigitalClocks.jsx'
 import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
 import RefComponent from './components/ReferenceComponent/ReferenceComponent.jsx'
+import StopWatch from './components/StopWatch/StopWatch.jsx'
 import ToDoList from './components/ToDoList/ToDoList.jsx'
 import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
 
@@ -79,6 +80,7 @@ function App() {
 
           <ToDoList />
           <DigitalClocks />
+          <StopWatch />
           <ComponentIndex />
           <RefComponent />
           {/*//! End of maintain ==================== */}
