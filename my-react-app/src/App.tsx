@@ -16,11 +16,12 @@ import ArrayOfObjectsUpdate from './components/ArrayOfObjectsUpdate/ArrayOfObjec
 import ArrayStateUpdate from './components/ArrayStateUpdate/ArrayStateUpdate.jsx'
 import Button from './components/Button/Button.jsx'
 import ColorPicker from './components/ColorPicker/ColorPicker.jsx'
+import ComponentIndex from './components/NestedContext/ComponentIndex.jsx'
 import DigitalClocks from './components/DigitalClocks/DigitalClocks.jsx'
 import OnChangeComponent from './components/OnChangeComponent/OnChangeComponent.jsx'
+import RefComponent from './components/ReferenceComponent/ReferenceComponent.jsx'
 import ToDoList from './components/ToDoList/ToDoList.jsx'
 import UpdaterFunc from './components/UpdaterFunc/UpdaterFunc.jsx'
-import ComponentIndex from './components/NestedContext/ComponentIndex.jsx'
 
 import { fruits, vegetables } from './store/store'
 
@@ -79,6 +80,7 @@ function App() {
           <ToDoList />
           <DigitalClocks />
           <ComponentIndex />
+          <RefComponent />
           {/*//! End of maintain ==================== */}
         </div>
         <button
