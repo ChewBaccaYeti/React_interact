@@ -1,8 +1,8 @@
 .digit_container {
-    width: 720px;
-    height: 868px;
+    /* background-attachment: fixed; */
     background-image: url(../../assets/daniele-colucci.jpg);
     background-repeat: no-repeat;
     background-size: cover;
-    /* background-attachment: fixed; */
+    height: 868px;
+    width: auto;
 }
