@@ -107,6 +107,8 @@ syntax, duplicate patterns, referenced files must exist.
 
 ## STRUCTURE
 
+![Hooks](https://github.com/ChewBaccaYeti/React/blob/main/public/Hooks.png?raw=true)
+
 ``` -
 .
 ├── CLAUDE.md
