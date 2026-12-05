@@ -11,6 +11,7 @@ import ImageFinder from 'Components/ImageFinder/ImageFinder';
 import Feedback from 'Components/Feedback/Feedback';
 import Container from 'Container/Container.styled';
 import { GlobalStyle } from 'utils/GlobalStyle';
+import HooksPlayground from '../Hooks/Playground/PlaygroundPage';
 
 // App — функциональный, тонкий. Регистрирует маршруты и глобальный layout.
 // Hooks — главная; остальное — отдельные роуты. ToastContainer глобальный —
@@ -23,6 +24,7 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HooksProvider />} />
+        <Route path="/hooks-playground" element={<HooksPlayground />} />
         <Route path="/examples" element={<ExamplesPage />} />
         <Route
           path="/phonebook"
