@@ -1,6 +1,6 @@
 {
   "name": "react",
-  "version": "0.1.0",
+  "version": "0.9.8",
   "private": true,
   "homepage": "https://ChewBaccaYeti.github.io/React/",
   "scripts": {
@@ -9,6 +9,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "lint:js": "eslint src/**/*.{js,jsx}",
+    "version:sync": "node scripts/sync-version.js",
+    "readme:structure": "node scripts/update-readme-structure.js",
     "prepare": "husky install"
   },
   "eslintConfig": {

@@ -10,6 +10,11 @@ production app** — readability and didactic value beat optimization.
 
 Deployed to GitHub Pages: <https://ChewBaccaYeti.github.io/React/>
 
+Status checked 2026-12-13: root app is at 97 commits and package version
+`0.1.0`. Pre-commit assigns a version for the upcoming commit and refreshes the
+generated project tree. The separate `my-react-app/` directory is a Vite 8,
+React 19, TypeScript experiment; root scripts do not manage its package.
+
 Merged in 2026-10-08 with the sibling learning repo `react-polygon-trainings`
 (now safe to delete). Design spec of the merge/reorg lives in
 `docs/superpowers/specs/2026-10-08-merge-polygon-reorganize.md`.
@@ -31,7 +36,9 @@ Merged in 2026-10-08 with the sibling learning repo `react-polygon-trainings`
 - **formik v2 + yup v1** — form demo in `src/Examples/Forms/FormikDemo.jsx`.
 - **react-toastify**, **react-loader-spinner**, **react-icons** — fully wired.
 - **prop-types** (devDep) — runtime prop validation throughout.
-- **Husky 8** + **Prettier 3** + **lint-staged** — pre-commit formatting.
+- **Husky 8** — `.husky/pre-commit` runs ESLint, syncs the next commit version,
+  regenerates the README/tree, then stages only those generated metadata files.
+  `.lintstagedrc` was removed because `lint-staged` is not installed or used.
 
 Deps **removed** 2026-10-08 as dead weight: `@craco/craco`, `@reduxjs/toolkit`,
 `react-helmet`, `react-hot-toast`, `react-error-boundary`, `@emotion/react`,
@@ -85,6 +92,7 @@ src/
   Hooks/
     use<Name>.jsx          one demo file per hook (15 total)
     Charts/*.mmd           Mermaid source per hook (mirrors inline `chart` const)
+    Playground/            separate interactive useState mini-task route
     registry.js            HOOKS[] registry (id, title, desc, Component)
     Provider/
       hooksProvider.jsx    renders tabbed layout from registry (~90 lines, no inline data)
@@ -119,6 +127,7 @@ src/
 | Path            | Element               | Notes                             |
 | --------------- | --------------------- | --------------------------------- |
 | `/`             | `HooksProvider`       | home — the 15 hook demos          |
+| `/hooks-playground` | `PlaygroundPage`   | interactive useState mini-task    |
 | `/examples`     | `ExamplesPage`        | Lifecycle / Async / Forms / Props |
 | `/phonebook`    | `Phonebook`           | wrapped in `<Container>`          |
 | `/image-finder` | `ImageFinder`         | wraps itself in `ErrorBoundary`   |
@@ -202,14 +211,15 @@ guards against unmount races with a `cancelled` flag. IDs auto-increment
 
 ## Env / Build
 
-- `.env` holds only `SKIP_PREFLIGHT_CHECK` and `SASS_PATH` (no secrets). It is
-  git-tracked and bare `.env` is NOT in `.gitignore` (only `.env.*.local`
-  variants are). Never put secrets in it without first ignoring it.
+- `.env` is tracked; `.gitignore` also has a matching ignore rule, which does
+  not untrack an already tracked file. It currently contains configuration
+  names, not secrets. Never add secrets. CRA embeds `REACT_APP_*` values in the
+  browser bundle.
 - `BrowserRouter` uses `basename={process.env.PUBLIC_URL}` so the gh-pages
   deploy under `/React/` resolves routes correctly. Dev server sees empty
   `PUBLIC_URL` and serves from `/`.
-- CI: `.github/workflows/deploy.yml` runs `npm install → lint:js → build` and
-  deploys `build/` to the `gh-pages` branch on push to `main`.
+- CI and deploy workflows use Node 20, `npm ci`, `npm run lint:js`, and
+  `npm run build`. Deploy publishes `build/` to `gh-pages` on `main`.
 
 ## Scripts
 
@@ -217,6 +227,15 @@ guards against unmount races with a `cancelled` flag. IDs auto-increment
 - `npm run build` — production build (set `CI=true` locally to fail on warnings)
 - `npm test` — react-scripts test (no tests authored yet)
 - `npm run lint:js` — eslint over `src/**/*.{js,jsx}`
+- `npm run version:sync -- --dry-run` — preview next version without writing
+- `npm run version:sync` — set root package and lockfile versions for next commit
+- `npm run readme:structure` — regenerate README structure and `tree.txt` from
+  Git's tracked/indexed file list; stage new files first to include them
+
+Version rule: for upcoming commit number `n`, use
+`major=floor(n/100)`, `minor=floor(n/10)%10`, `patch=n%10`. The hook updates
+`package.json` and root lockfile metadata, then stages them with README/tree.
+At 97 commits, next version is `0.9.8`. `my-react-app/` keeps its own version.
 
 ## Branches
 

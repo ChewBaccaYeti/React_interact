@@ -7,6 +7,10 @@ and class-lifecycle patterns.
 
 Live demo: <https://ChewBaccaYeti.github.io/React/>
 
+Status checked **2026-12-13**: `main` has 97 commits and the root CRA app is
+version `0.1.0`. The pre-commit hook assigns the next version from the upcoming
+commit number; for the next commit that is `0.9.8`.
+
 ---
 
 ## Pipelines
@@ -56,11 +60,18 @@ CI=true npm run build
 
 # lint
 npm run lint:js
+
+# preview the version assigned to the next commit
+npm run version:sync -- --dry-run
+
+# regenerate the tracked-file tree in this README and tree.txt
+npm run readme:structure
 ```
 
 ### Environment
 
-- `.env` holds only `SKIP_PREFLIGHT_CHECK` and `SASS_PATH` — no secrets.
+- `.env` is tracked and currently contains configuration names only. Do not put
+  secrets there.
 - Pixabay API key: optional, set `REACT_APP_PIXABAY_KEY=<key>` in `.env.local`
   (CRA inlines `REACT_APP_*` into the client bundle at build time; real secrets
   need a server-side proxy).
@@ -76,11 +87,15 @@ Pages.
 
 | Path            | Element         | Notes                             |
 | --------------- | --------------- | --------------------------------- |
-| `/`             | `HooksProvider` | home — 15 hook demos              |
-| `/examples`     | `ExamplesPage`  | Lifecycle / Async / Forms / Props |
-| `/phonebook`    | `Phonebook`     | class CRUD + localStorage         |
-| `/image-finder` | `ImageFinder`   | Pixabay search + Modal + Boundary |
-| `/feedback`     | `Feedback`      | class state-lift demo             |
+| `/`                | `HooksProvider` | home — 15 hook demos              |
+| `/hooks-playground`| `PlaygroundPage`| interactive useState mini-task    |
+| `/examples`        | `ExamplesPage`  | Lifecycle / Async / Forms / Props |
+| `/phonebook`       | `Phonebook`     | class CRUD + localStorage         |
+| `/image-finder`    | `ImageFinder`   | Pixabay search + Modal + Boundary |
+| `/feedback`        | `Feedback`      | class state-lift demo             |
+
+The playground validates the editable example's supported setter syntax. It
+does not execute arbitrary JavaScript.
 
 ## Layout (short)
 
@@ -109,161 +124,257 @@ syntax, duplicate patterns, referenced files must exist.
 
 ![Hooks](https://github.com/ChewBaccaYeti/React/blob/main/public/Hooks.png?raw=true)
 
-``` -
+<!-- BEGIN GENERATED STRUCTURE -->
+
+```text
 .
-├── CLAUDE.md
+├── .github
+│   ├── workflows
+│   │   ├── ci.yml
+│   │   ├── codeowners.yml
+│   │   └── deploy.yml
+│   └── CODEOWNERS
+├── .husky
+│   └── pre-commit
 ├── docs
-│   └── superpowers
-│       └── specs
-│           └── 2026-10-08-merge-polygon-reorganize.md
+│   └── superpowers
+│       └── specs
+│           └── 2026-10-08-merge-polygon-reorganize.md
+├── my-react-app
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── assets
+│   │   │   ├── daniele-colucci.jpg
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components
+│   │   │   ├── ArrayOfObjectsUpdate
+│   │   │   │   └── ArrayOfObjectsUpdate.jsx
+│   │   │   ├── ArrayStateUpdate
+│   │   │   │   └── ArrayStateUpdate.jsx
+│   │   │   ├── Banner
+│   │   │   │   └── Banner.tsx
+│   │   │   ├── Button
+│   │   │   │   ├── Button.jsx
+│   │   │   │   └── Button.module.css
+│   │   │   ├── Cards
+│   │   │   │   └── Cards.tsx
+│   │   │   ├── ColorPicker
+│   │   │   │   ├── ColorPicker.jsx
+│   │   │   │   └── ColorPicker.module.css
+│   │   │   ├── DigitalClocks
+│   │   │   │   ├── DigitalClocks.jsx
+│   │   │   │   └── DigitalClocks.module.css
+│   │   │   ├── Greeting
+│   │   │   │   ├── Greeting.module.css
+│   │   │   │   └── Greeting.tsx
+│   │   │   ├── List
+│   │   │   │   └── List.tsx
+│   │   │   ├── MyComponent
+│   │   │   │   └── MyComponent.tsx
+│   │   │   ├── NestedContext
+│   │   │   │   ├── nesters
+│   │   │   │   │   ├── ComponentA.jsx
+│   │   │   │   │   ├── ComponentB.jsx
+│   │   │   │   │   ├── ComponentC.jsx
+│   │   │   │   │   └── ComponentD.jsx
+│   │   │   │   └── ComponentIndex.jsx
+│   │   │   ├── OnChangeComponent
+│   │   │   │   └── OnChangeComponent.jsx
+│   │   │   ├── ReferenceComponent
+│   │   │   │   └── ReferenceComponent.jsx
+│   │   │   ├── StopWatch
+│   │   │   │   ├── StopWatch.jsx
+│   │   │   │   └── StopWatch.module.css
+│   │   │   ├── Student
+│   │   │   │   └── Student.tsx
+│   │   │   ├── ToDoList
+│   │   │   │   └── ToDoList.jsx
+│   │   │   ├── UpdaterFunc
+│   │   │   │   └── UpdaterFunc.jsx
+│   │   │   └── Gallery.jsx
+│   │   ├── store
+│   │   │   └── store.ts
+│   │   ├── App.css
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
+├── public
+│   ├── 404.html
+│   ├── favicon.ico
+│   ├── Hooks.png
+│   ├── index.html
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   └── robots.txt
+├── scripts
+│   ├── sync-version.js
+│   └── update-readme-structure.js
+├── src
+│   ├── API
+│   │   └── images-api.js
+│   ├── App
+│   │   └── App.jsx
+│   ├── Components
+│   │   ├── Feedback
+│   │   │   ├── Buttons
+│   │   │   │   ├── Buttons.jsx
+│   │   │   │   ├── Buttons.styled.jsx
+│   │   │   │   └── index.js
+│   │   │   ├── Notifications
+│   │   │   │   ├── index.js
+│   │   │   │   └── Notifications.jsx
+│   │   │   ├── Statistics
+│   │   │   │   ├── index.js
+│   │   │   │   ├── Statistics.jsx
+│   │   │   │   └── Statistics.styled.jsx
+│   │   │   ├── Feedback.jsx
+│   │   │   └── Feedback.styled.jsx
+│   │   ├── ImageFinder
+│   │   │   ├── Button
+│   │   │   │   ├── Button.jsx
+│   │   │   │   └── Button.styled.jsx
+│   │   │   ├── ImageGallery
+│   │   │   │   ├── ImageGalleryItem
+│   │   │   │   │   ├── ImageGalleryItem.jsx
+│   │   │   │   │   └── ImageGalleryItem.styled.jsx
+│   │   │   │   ├── ImageGallery.jsx
+│   │   │   │   └── ImageGallery.styled.jsx
+│   │   │   ├── Loader
+│   │   │   │   └── Loader.jsx
+│   │   │   ├── Searchbar
+│   │   │   │   ├── Searchbar.jsx
+│   │   │   │   └── Searchbar.styled.jsx
+│   │   │   ├── ImageFinder.jsx
+│   │   │   ├── ImageFinder.styled.jsx
+│   │   │   └── useImageSearch.js
+│   │   └── Phonebook
+│   │       ├── AddContactForm
+│   │       │   └── AddContactForm.jsx
+│   │       ├── ContactList
+│   │       │   ├── ContactItem
+│   │       │   │   └── ContactItem.jsx
+│   │       │   └── ContactList.jsx
+│   │       ├── Filter
+│   │       │   └── PhonebookFilter.jsx
+│   │       ├── PopUp
+│   │       │   ├── PopUp.jsx
+│   │       │   └── PopUp.module.css
+│   │       ├── Phonebook.jsx
+│   │       └── Phonebook.styled.jsx
+│   ├── Container
+│   │   └── Container.styled.jsx
+│   ├── Examples
+│   │   ├── AsyncStateMachine
+│   │   │   ├── ErrorView.jsx
+│   │   │   ├── index.jsx
+│   │   │   ├── PendingView.jsx
+│   │   │   ├── pokemon-api.js
+│   │   │   ├── PokemonDataView.jsx
+│   │   │   ├── PokemonForm.jsx
+│   │   │   └── PokemonInfo.jsx
+│   │   ├── Forms
+│   │   │   ├── FormikDemo.jsx
+│   │   │   └── index.jsx
+│   │   ├── Lifecycle
+│   │   │   ├── Clock.jsx
+│   │   │   └── index.jsx
+│   │   ├── Props
+│   │   │   ├── Array.jsx
+│   │   │   ├── Function.jsx
+│   │   │   ├── index.jsx
+│   │   │   ├── Object.jsx
+│   │   │   └── Primitive.jsx
+│   │   └── ExamplesPage.jsx
+│   ├── Header
+│   │   ├── Header.jsx
+│   │   └── Header.styled.jsx
+│   ├── Hooks
+│   │   ├── Charts
+│   │   │   ├── useCallback.mmd
+│   │   │   ├── useContext.mmd
+│   │   │   ├── useCustomHooks.mmd
+│   │   │   ├── useDebugValue.mmd
+│   │   │   ├── useDeferredValue.mmd
+│   │   │   ├── useEffect.mmd
+│   │   │   ├── useId.mmd
+│   │   │   ├── useImperativeHandle.mmd
+│   │   │   ├── useLayoutEffect.mmd
+│   │   │   ├── useMemo.mmd
+│   │   │   ├── useReducer.mmd
+│   │   │   ├── useRef.mmd
+│   │   │   ├── useState.mmd
+│   │   │   ├── useSyncExternalStore.mmd
+│   │   │   └── useTransition.mmd
+│   │   ├── Playground
+│   │   │   ├── PlaygroundPage.jsx
+│   │   │   └── PlaygroundPage.styled.jsx
+│   │   ├── Provider
+│   │   │   ├── hooksProvider.jsx
+│   │   │   └── Tabs.jsx
+│   │   ├── registry.js
+│   │   ├── useCallback.jsx
+│   │   ├── useContext.jsx
+│   │   ├── useCustomHooks.jsx
+│   │   ├── useDebugValue.jsx
+│   │   ├── useDeferredValue.jsx
+│   │   ├── useEffect.jsx
+│   │   ├── useId.jsx
+│   │   ├── useImperativeHandle.jsx
+│   │   ├── useLayoutEffect.jsx
+│   │   ├── useMemo.jsx
+│   │   ├── useReducer.jsx
+│   │   ├── useRef.jsx
+│   │   ├── useState.jsx
+│   │   ├── useSyncExternalStore.jsx
+│   │   └── useTransition.jsx
+│   ├── shared
+│   │   ├── components
+│   │   │   ├── ErrorBoundary
+│   │   │   │   └── ErrorBoundary.jsx
+│   │   │   └── Modal
+│   │   │       ├── Modal.jsx
+│   │   │       └── Modal.styled.jsx
+│   │   └── hooks
+│   │       ├── useDebounce.js
+│   │       ├── useLocalStorage.js
+│   │       ├── useMediaQuery.js
+│   │       ├── usePrevious.js
+│   │       └── useToggle.js
+│   ├── utils
+│   │   ├── GlobalStyle.js
+│   │   ├── MermaidChart.jsx
+│   │   └── ScrollOnLoad.js
+│   ├── index.css
+│   └── index.js
+├── .editorconfig
+├── .env
+├── .eslintrc.js
+├── .gitignore
+├── .hintrc
+├── .prettierignore
+├── .prettierrc.json
+├── CLAUDE.md
+├── data.js
 ├── jsconfig.json
 ├── package-lock.json
 ├── package.json
-├── public
-│   ├── 404.html
-│   ├── favicon.ico
-│   ├── index.html
-│   ├── logo192.png
-│   ├── logo512.png
-│   ├── manifest.json
-│   └── robots.txt
 ├── README.md
-├── src
-│   ├── API
-│   │   └── images-api.js
-│   ├── App
-│   │   └── App.jsx
-│   ├── Components
-│   │   ├── Feedback
-│   │   │   ├── Buttons
-│   │   │   │   ├── Buttons.jsx
-│   │   │   │   ├── Buttons.styled.jsx
-│   │   │   │   └── index.js
-│   │   │   ├── Feedback.jsx
-│   │   │   ├── Feedback.styled.jsx
-│   │   │   ├── Notifications
-│   │   │   │   ├── index.js
-│   │   │   │   └── Notifications.jsx
-│   │   │   └── Statistics
-│   │   │       ├── index.js
-│   │   │       ├── Statistics.jsx
-│   │   │       └── Statistics.styled.jsx
-│   │   ├── ImageFinder
-│   │   │   ├── Button
-│   │   │   │   ├── Button.jsx
-│   │   │   │   └── Button.styled.jsx
-│   │   │   ├── ImageFinder.jsx
-│   │   │   ├── ImageFinder.styled.jsx
-│   │   │   ├── ImageGallery
-│   │   │   │   ├── ImageGallery.jsx
-│   │   │   │   ├── ImageGallery.styled.jsx
-│   │   │   │   └── ImageGalleryItem
-│   │   │   │       ├── ImageGalleryItem.jsx
-│   │   │   │       └── ImageGalleryItem.styled.jsx
-│   │   │   ├── Loader
-│   │   │   │   └── Loader.jsx
-│   │   │   ├── Searchbar
-│   │   │   │   ├── Searchbar.jsx
-│   │   │   │   └── Searchbar.styled.jsx
-│   │   │   └── useImageSearch.js
-│   │   └── Phonebook
-│   │       ├── AddContactForm
-│   │       │   └── AddContactForm.jsx
-│   │       ├── ContactList
-│   │       │   ├── ContactItem
-│   │       │   │   └── ContactItem.jsx
-│   │       │   └── ContactList.jsx
-│   │       ├── Filter
-│   │       │   └── PhonebookFilter.jsx
-│   │       ├── Phonebook.jsx
-│   │       ├── Phonebook.styled.jsx
-│   │       └── PopUp
-│   │           ├── PopUp.jsx
-│   │           └── PopUp.module.css
-│   ├── Container
-│   │   └── Container.styled.jsx
-│   ├── Examples
-│   │   ├── AsyncStateMachine
-│   │   │   ├── ErrorView.jsx
-│   │   │   ├── index.jsx
-│   │   │   ├── PendingView.jsx
-│   │   │   ├── pokemon-api.js
-│   │   │   ├── PokemonDataView.jsx
-│   │   │   ├── PokemonForm.jsx
-│   │   │   └── PokemonInfo.jsx
-│   │   ├── ExamplesPage.jsx
-│   │   ├── Forms
-│   │   │   ├── FormikDemo.jsx
-│   │   │   └── index.jsx
-│   │   ├── Lifecycle
-│   │   │   ├── Clock.jsx
-│   │   │   └── index.jsx
-│   │   └── Props
-│   │       ├── Array.jsx
-│   │       ├── Function.jsx
-│   │       ├── index.jsx
-│   │       ├── Object.jsx
-│   │       └── Primitive.jsx
-│   ├── Header
-│   │   ├── Header.jsx
-│   │   └── Header.styled.jsx
-│   ├── Hooks
-│   │   ├── Charts
-│   │   │   ├── useCallback.mmd
-│   │   │   ├── useContext.mmd
-│   │   │   ├── useCustomHooks.mmd
-│   │   │   ├── useDebugValue.mmd
-│   │   │   ├── useDeferredValue.mmd
-│   │   │   ├── useEffect.mmd
-│   │   │   ├── useId.mmd
-│   │   │   ├── useImperativeHandle.mmd
-│   │   │   ├── useLayoutEffect.mmd
-│   │   │   ├── useMemo.mmd
-│   │   │   ├── useReducer.mmd
-│   │   │   ├── useRef.mmd
-│   │   │   ├── useState.mmd
-│   │   │   ├── useSyncExternalStore.mmd
-│   │   │   └── useTransition.mmd
-│   │   ├── Provider
-│   │   │   ├── hooksProvider.jsx
-│   │   │   └── Tabs.jsx
-│   │   ├── registry.js
-│   │   ├── useCallback.jsx
-│   │   ├── useContext.jsx
-│   │   ├── useCustomHooks.jsx
-│   │   ├── useDebugValue.jsx
-│   │   ├── useDeferredValue.jsx
-│   │   ├── useEffect.jsx
-│   │   ├── useId.jsx
-│   │   ├── useImperativeHandle.jsx
-│   │   ├── useLayoutEffect.jsx
-│   │   ├── useMemo.jsx
-│   │   ├── useReducer.jsx
-│   │   ├── useRef.jsx
-│   │   ├── useState.jsx
-│   │   ├── useSyncExternalStore.jsx
-│   │   └── useTransition.jsx
-│   ├── index.css
-│   ├── index.js
-│   ├── shared
-│   │   ├── components
-│   │   │   ├── ErrorBoundary
-│   │   │   │   └── ErrorBoundary.jsx
-│   │   │   └── Modal
-│   │   │       ├── Modal.jsx
-│   │   │       └── Modal.styled.jsx
-│   │   └── hooks
-│   │       ├── useDebounce.js
-│   │       ├── useLocalStorage.js
-│   │       ├── useMediaQuery.js
-│   │       ├── usePrevious.js
-│   │       └── useToggle.js
-│   └── utils
-│       ├── GlobalStyle.js
-│       ├── MermaidChart.jsx
-│       └── ScrollOnLoad.js
 ├── tailwind.config.js
 └── tree.txt
-
-41 directories, 113 files
 ```
+
+<!-- END GENERATED STRUCTURE -->
